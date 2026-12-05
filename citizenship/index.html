@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="시민권 100">
+<script>try{if(localStorage.getItem("civicsVer")==="128"&&!location.hash)location.replace("128/")}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -31,7 +32,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-
 .wrap{max-width:1040px;margin:0 auto}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
-.sub{margin:0;opacity:.85;font-size:15px}
+.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 6px;opacity:1}.ver a{color:#fff;font-weight:700;text-underline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
 .stat span{font-size:13px;opacity:.8}
@@ -80,6 +81,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
   <div class="wrap head">
     <div>
       <h1>시민권 인터뷰 100문항</h1>
+      <p class="sub ver"><a id="verLink" href="128/">2025년 10월 20일 이후 신청했다면 → 128문항 새 시험</a></p>
       <p class="sub" id="subT">매일 조금씩, 모르는 문제는 다시 나와요.</p>
       <div class="stats">
         <div class="stat"><b id="sKnown">0</b><span>외운 문제</span></div>
@@ -222,12 +224,13 @@ const Q = RAW.split("\n").map((l,i)=>{const p=l.split("|");return {n:i+1,qe:p[0]
 const LS="civics100.v1";
 const STATES=[["AL", "Alabama", "앨라배마", "Montgomery", "Kay Ivey", "Tommy Tuberville", "Tommy Tuberville", "Katie Britt", "Tommy Tuberville", "Barry Moore"], ["AK", "Alaska", "알래스카", "Juneau", "Mike Dunleavy", "Jonathan Kreiss-Tomkins", "Lisa Murkowski", "Dan Sullivan", "Dan Sullivan", "Mary Peltola"], ["AZ", "Arizona", "애리조나", "Phoenix", "Katie Hobbs", "Katie Hobbs", "Mark Kelly", "Ruben Gallego", "", ""], ["AR", "Arkansas", "아칸소", "Little Rock", "Sarah Huckabee Sanders", "Sarah Huckabee Sanders", "John Boozman", "Tom Cotton", "Tom Cotton", "Tom Cotton"], ["CA", "California", "캘리포니아", "Sacramento", "Gavin Newsom", "Xavier Becerra", "Alex Padilla", "Adam Schiff", "", ""], ["CO", "Colorado", "콜로라도", "Denver", "Jared Polis", "Phil Weiser", "Michael Bennet", "John Hickenlooper", "John Hickenlooper", "John Hickenlooper"], ["CT", "Connecticut", "코네티컷", "Hartford", "Ned Lamont", "Ned Lamont", "Richard Blumenthal", "Chris Murphy", "", ""], ["DE", "Delaware", "델라웨어", "Dover", "Matt Meyer", "", "Chris Coons", "Lisa Blunt Rochester", "Chris Coons", "Chris Coons"], ["FL", "Florida", "플로리다", "Tallahassee", "Ron DeSantis", "Byron Donalds", "Rick Scott", "Ashley Moody", "Ashley Moody", "Ashley Moody"], ["GA", "Georgia", "조지아", "Atlanta", "Brian Kemp", "Keisha Lance Bottoms", "Jon Ossoff", "Raphael Warnock", "Jon Ossoff", "Jon Ossoff"], ["HI", "Hawaii", "하와이", "Honolulu", "Josh Green", "Josh Green", "Brian Schatz", "Mazie Hirono", "", ""], ["ID", "Idaho", "아이다호", "Boise", "Brad Little", "Brad Little", "Mike Crapo", "Jim Risch", "Jim Risch", "Jim Risch"], ["IL", "Illinois", "일리노이", "Springfield", "JB Pritzker", "JB Pritzker", "Dick Durbin", "Tammy Duckworth", "Dick Durbin", "Juliana Stratton"], ["IN", "Indiana", "인디애나", "Indianapolis", "Mike Braun", "", "Todd Young", "Jim Banks", "", ""], ["IA", "Iowa", "아이오와", "Des Moines", "Kim Reynolds", "Rob Sand", "Chuck Grassley", "Joni Ernst", "Joni Ernst", "Josh Turek"], ["KS", "Kansas", "캔자스", "Topeka", "Laura Kelly", "Cindy Holscher", "Jerry Moran", "Roger Marshall", "Roger Marshall", "Adam Hamilton"], ["KY", "Kentucky", "켄터키", "Frankfort", "Andy Beshear", "", "Mitch McConnell", "Rand Paul", "Mitch McConnell", "Andy Barr"], ["LA", "Louisiana", "루이지애나", "Baton Rouge", "Jeff Landry", "", "Bill Cassidy", "John Kennedy", "Bill Cassidy", "Julia Letlow"], ["ME", "Maine", "메인", "Augusta", "Janet Mills", "Hannah Pingree", "Susan Collins", "Angus King", "Susan Collins", "Troy Jackson"], ["MD", "Maryland", "메릴랜드", "Annapolis", "Wes Moore", "Wes Moore", "Chris Van Hollen", "Angela Alsobrooks", "", ""], ["MA", "Massachusetts", "매사추세츠", "Boston", "Maura Healey", "Maura Healey", "Elizabeth Warren", "Ed Markey", "Ed Markey", "Ed Markey"], ["MI", "Michigan", "미시간", "Lansing", "Gretchen Whitmer", "Jocelyn Benson", "Gary Peters", "Elissa Slotkin", "Gary Peters", "Abdul El-Sayed"], ["MN", "Minnesota", "미네소타", "Saint Paul", "Tim Walz", "Amy Klobuchar", "Amy Klobuchar", "Tina Smith", "Tina Smith", "Peggy Flanagan"], ["MS", "Mississippi", "미시시피", "Jackson", "Tate Reeves", "", "Roger Wicker", "Cindy Hyde-Smith", "Cindy Hyde-Smith", "Scott Colom"], ["MO", "Missouri", "미주리", "Jefferson City", "Mike Kehoe", "", "Josh Hawley", "Eric Schmitt", "", ""], ["MT", "Montana", "몬태나", "Helena", "Greg Gianforte", "", "Steve Daines", "Tim Sheehy", "Steve Daines", "Kurt Alme"], ["NE", "Nebraska", "네브래스카", "Lincoln", "Jim Pillen", "Jim Pillen", "Deb Fischer", "Pete Ricketts", "Pete Ricketts", "Pete Ricketts"], ["NV", "Nevada", "네바다", "Carson City", "Joe Lombardo", "Aaron Ford", "Catherine Cortez Masto", "Jacky Rosen", "", ""], ["NH", "New Hampshire", "뉴햄프셔", "Concord", "Kelly Ayotte", "Kelly Ayotte", "Jeanne Shaheen", "Maggie Hassan", "Jeanne Shaheen", "Chris Pappas"], ["NJ", "New Jersey", "뉴저지", "Trenton", "Mikie Sherrill", "", "Cory Booker", "Andy Kim", "Cory Booker", "Cory Booker"], ["NM", "New Mexico", "뉴멕시코", "Santa Fe", "Michelle Lujan Grisham", "Deb Haaland", "Martin Heinrich", "Ben Ray Luján", "Ben Ray Luján", "Ben Ray Luján"], ["NY", "New York", "뉴욕", "Albany", "Kathy Hochul", "Kathy Hochul", "Chuck Schumer", "Kirsten Gillibrand", "", ""], ["NC", "North Carolina", "노스캐롤라이나", "Raleigh", "Josh Stein", "", "Thom Tillis", "Ted Budd", "Thom Tillis", "Roy Cooper"], ["ND", "North Dakota", "노스다코타", "Bismarck", "Kelly Armstrong", "", "John Hoeven", "Kevin Cramer", "", ""], ["OH", "Ohio", "오하이오", "Columbus", "Mike DeWine", "Amy Acton", "Bernie Moreno", "Jon Husted", "Jon Husted", "Sherrod Brown"], ["OK", "Oklahoma", "오클라호마", "Oklahoma City", "Kevin Stitt", "Mike Mazzei", "James Lankford", "Alan Armstrong", "Alan Armstrong", "Kevin Hern"], ["OR", "Oregon", "오리건", "Salem", "Tina Kotek", "Tina Kotek", "Ron Wyden", "Jeff Merkley", "Jeff Merkley", "Jeff Merkley"], ["PA", "Pennsylvania", "펜실베이니아", "Harrisburg", "Josh Shapiro", "Josh Shapiro", "John Fetterman", "Dave McCormick", "", ""], ["RI", "Rhode Island", "로드아일랜드", "Providence", "Dan McKee", "Helena Foulkes", "Jack Reed", "Sheldon Whitehouse", "Jack Reed", "Jack Reed"], ["SC", "South Carolina", "사우스캐롤라이나", "Columbia", "Henry McMaster", "Alan Wilson", "Tim Scott", "Darline Graham", "Darline Graham", "Annie Andrews"], ["SD", "South Dakota", "사우스다코타", "Pierre", "Larry Rhoden", "Larry Rhoden", "John Thune", "Mike Rounds", "Mike Rounds", "Mike Rounds"], ["TN", "Tennessee", "테네시", "Nashville", "Bill Lee", "Marsha Blackburn", "Marsha Blackburn", "Bill Hagerty", "Bill Hagerty", "Bill Hagerty"], ["TX", "Texas", "텍사스", "Austin", "Greg Abbott", "Gina Hinojosa", "John Cornyn", "Ted Cruz", "John Cornyn", "James Talarico"], ["UT", "Utah", "유타", "Salt Lake City", "Spencer Cox", "", "Mike Lee", "John Curtis", "", ""], ["VT", "Vermont", "버몬트", "Montpelier", "Phil Scott", "Phil Scott", "Bernie Sanders", "Peter Welch", "", ""], ["VA", "Virginia", "버지니아", "Richmond", "Abigail Spanberger", "", "Mark Warner", "Tim Kaine", "Mark Warner", "Mark Warner"], ["WA", "Washington", "워싱턴주", "Olympia", "Bob Ferguson", "", "Patty Murray", "Maria Cantwell", "", ""], ["WV", "West Virginia", "웨스트버지니아", "Charleston", "Patrick Morrisey", "", "Shelley Moore Capito", "Jim Justice", "Shelley Moore Capito", "Shelley Moore Capito"], ["WI", "Wisconsin", "위스콘신", "Madison", "Tony Evers", "David Crowley", "Ron Johnson", "Tammy Baldwin", "", ""], ["WY", "Wyoming", "와이오밍", "Cheyenne", "Mark Gordon", "Eric Barlow", "John Barrasso", "Cynthia Lummis", "Cynthia Lummis", "Harriet Hageman"], ["DC", "District of Columbia", "워싱턴 D.C.", "-", "-", "", "", "", "", ""], ["PR", "Puerto Rico", "푸에르토리코", "San Juan", "Jenniffer González-Colón", "", "", "", "", ""], ["GU", "Guam", "괌", "Hagåtña", "Lou Leon Guerrero", "?", "", "", "", ""], ["VI", "U.S. Virgin Islands", "미국령 버진아일랜드", "Charlotte Amalie", "Albert Bryan Jr.", "?", "", "", "", ""], ["MP", "Northern Mariana Islands", "북마리아나 제도", "Saipan", "David M. Apatang", "?", "", "", "", ""], ["AS", "American Samoa", "아메리칸사모아", "Pago Pago", "Pula Nikolao Pula", "", "", "", "", ""]].map(r=>({c:r[0],en:r[1],ko:r[2],cap:r[3],gov:r[4],govN:r[5],s1:r[6],s2:r[7],up:r[8],win:r[9]}));
 const TERR=["PR","GU","VI","MP","AS"];
+const SQ={sen:20,rep:23,gov:43,cap:44};
 function adj(q){
-  if(![20,23,43,44].includes(q.n))return q;
+  if(![SQ.sen,SQ.rep,SQ.gov,SQ.cap].includes(q.n))return q;
   const st=STATES.find(x=>x.c===S.state);
   if(!st)return Object.assign({},q,{ae:"Choose your state below",ak:"아래 설정에서 ‘사는 주’를 고르면 내 주 기준 답이 나와요.",note:""});
   const isDC=st.c==="DC",isT=TERR.includes(st.c),o=Object.assign({},q);
-  if(q.n===20){
+  if(q.n===SQ.sen){
     if(isDC||isT){o.ae=(isDC?"D.C.":st.en)+" has no U.S. Senators.";o.ak=(isDC?"D.C.":st.ko)+"에는 연방 상원의원이 없다고 답하면 돼요.";o.note="";return o}
     o.ae=st.s1+" / "+st.s2;o.ak=st.s1+" / "+st.s2;
     const safe=st.up===st.s1?st.s2:st.s1;
@@ -237,17 +240,17 @@ function adj(q){
     else if(st.win===st.up)o.note=st.ko+" 기준. 한 명만 말하면 돼요. "+st.up+"는 2026년 11월 재선돼 두 분 모두 2027년 이후에도 계속 상원의원이에요.";
     else o.note=st.ko+" 기준. 한 명만 말하면 돼요. "+st.up+" 자리는 2026년 11월 선거에서 "+st.win+"가 당선돼 2027년 1월 3일에 바뀌어요. 헷갈리지 않게 "+safe+"를 외우세요.";
     return o}
-  if(q.n===23){
+  if(q.n===SQ.rep){
     if(st.c==="HI")return q;
     if(isDC||isT){o.ae="Name your Delegate"+(st.c==="PR"?" (Resident Commissioner)":"");o.ak=(isDC?"D.C.":st.ko)+"는 투표권 없는 하원 대표("+(st.c==="PR"?"상주 위원":"Delegate")+")의 이름을 말하면 돼요.";}
     else{o.ae="Answers will vary (your district's Representative)";o.ak="내 지역구 하원의원 이름을 외우세요.";}
     o.note="house.gov 첫 화면에서 ZIP 코드를 넣으면 내 의원을 찾을 수 있어요. 2026년 11월 선거 결과로 2027년 1월 3일에 바뀔 수 있으니 인터뷰 전에 다시 확인하세요.";return o}
-  if(q.n===43){
+  if(q.n===SQ.gov){
     if(isDC){o.ae="D.C. does not have a governor.";o.ak="D.C.에는 주지사가 없다고 답하면 돼요.";o.note="";return o}
     o.ae=st.gov;o.ak=st.gov;
     o.note=!st.govN?st.ko+" 기준이에요.":st.govN===st.gov?st.ko+" 기준. 2026년 11월 재선돼 계속 주지사예요.":st.govN==="?"?st.ko+" 기준. 2026년 11월 선거가 있었으니 2027년 1월 이후 인터뷰라면 새 주지사를 확인하세요.":st.ko+" 기준. 2026년 11월 선거에서 "+st.govN+"가 당선돼 2027년 1월에 바뀌어요. 인터뷰가 취임 이후라면 "+st.govN+"로 답하세요.";
     return o}
-  if(q.n===44){
+  if(q.n===SQ.cap){
     if(isDC){o.ae="D.C. is not a state and does not have a capital.";o.ak="D.C.는 주가 아니라서 주도가 없다고 답하면 돼요.";o.note="";return o}
     o.ae=st.cap;o.ak=st.cap;o.note=st.ko+(isT?" 기준. 미국령은 그 지역의 수도를 말하면 돼요.":" 기준이에요.");return o}
   return q;
@@ -263,6 +266,7 @@ function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
 if(S.state===undefined)S.state=Object.keys(S.st).length?"HI":"";
 S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));
 const $=id=>document.getElementById(id);
+try{localStorage.setItem("civicsVer","100")}catch(e){}
 let mode="daily",queue=[],pos=0,revealed=false,sessionTotal=0;
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
