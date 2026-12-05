@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-
 .wrap{max-width:1040px;margin:0 auto}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
-.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 6px;opacity:1}.ver a{color:#fff;font-weight:700;text-underline-offset:3px}
+.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.ver a{color:#fff;font-weight:700;text-underline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
 .stat span{font-size:13px;opacity:.8}
@@ -80,7 +80,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
   <div class="wrap head">
     <div>
       <h1>시민권 인터뷰 128문항</h1>
-      <p class="sub ver"><a id="verLink" href="../#v100">2025년 10월 20일 전에 신청했다면 → 100문항 시험</a></p>
+      <p class="sub ver">N-400을 <b>2025년 10월 20일 이후</b>(당일 포함) 접수한 분의 시험이에요 (20문제 중 12개 맞히면 합격). 인터뷰 날짜가 아니라 접수 날짜 기준이에요. <a id="verLink" href="../#v100">10월 20일 전에 접수했다면 → 100문항 시험</a></p>
       <p class="sub" id="subT">매일 조금씩, 모르는 문제는 다시 나와요.</p>
       <div class="stats">
         <div class="stat"><b id="sKnown">0</b><span>외운 문제</span></div>
@@ -388,7 +388,7 @@ function webSay(text){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-
 
 ["daily","miss","all","shuffle"].forEach(k=>$("m-"+k).onclick=()=>start(k));
 $("stateSel").value=S.state||"";$("stateSel").onchange=e=>{S.state=e.target.value;save();render();subT()};
-function subT(){const st=STATES.find(x=>x.c===S.state);$("subT").textContent="2025년 새 시험: 20문제 중 12개 맞히면 합격. "+(st?st.ko+" 기준 답 반영.":"아래에서 사는 주를 고르면 내 주 기준 답이 나와요.")}subT();
+function subT(){const st=STATES.find(x=>x.c===S.state);$("subT").textContent="매일 조금씩, 모르는 문제는 다시 나와요. "+(st?st.ko+" 기준 답 반영.":"아래에서 사는 주를 고르면 내 주 기준 답이 나와요.")}subT();
 $("dailyN").value=String(S.n);$("dailyN").onchange=e=>{S.n=+e.target.value;S.daily=null;save();if(mode==="daily")start("daily")};
 $("autoSpeak").checked=S.auto;$("autoSpeak").onchange=e=>{S.auto=e.target.checked;save()};
 $("hideKo").checked=S.hideKo;$("hideKo").onchange=e=>{S.hideKo=e.target.checked;save();render()};
