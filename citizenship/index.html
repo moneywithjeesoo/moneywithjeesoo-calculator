@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="시민권 100">
+<script>try{if(localStorage.getItem("civicsVer")==="128"&&!location.hash)location.replace("128/")}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>시민권 100문항 카드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and encouraging
+   IDEA the naturalization interview study card: passport-blue cover, white index card, officer's red/green marks
+   PICTURE a 10x10 grid of all 100 questions filling in as they are learned, plus the big card itself
+   COLOUR passport blue ground band, white card, green for known, red for missed
+   TYPE Source Serif 4 for English questions, Noto Sans KR for everything else
+   LAYOUT laptop: band with title + 100-grid side by side, card below; phone: title, grid, then card */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0e1220);--band:light-dark(#1f3a8a,#18265a);--bandink:#fff;--card:light-dark(#fff,#182036);--ink:light-dark(#141824,#eef0f6);--mute:light-dark(#5a6276,#a6aec2);--line:light-dark(#dfe3ec,#2b3550);--ok:light-dark(#178a4c,#3fc27f);--no:light-dark(#d23a2f,#ff6b5e);--blue:light-dark(#1f3a8a,#8fb0ff);--empty:rgba(255,255,255,.16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.wrap{max-width:1040px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.ver a{color:#fff;font-weight:700;text-underline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.stat span{font-size:13px;opacity:.8}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(300px,100%)}
+.grid100 i{aspect-ratio:1;border-radius:3px;background:var(--empty);display:block}
+.grid100 i.k{background:#4ade80}.grid100 i.m{background:#ff7a6e}.grid100 i.t{outline:2px solid #fff;outline-offset:-2px}
+.legend{display:flex;gap:14px;font-size:13px;margin-top:8px;opacity:.9;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.modes button,.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.main{padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qno{font-weight:700;color:var(--blue)}
+.qen{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,3.6vw,30px);line-height:1.3;font-weight:600;margin:0 0 10px}
+.qko{color:var(--mute);font-size:16px;margin:0}
+.speak{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:999px;padding:6px 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
+.speak svg{width:18px;height:18px}
+.ans{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.ans h3{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 6px}
+.aen{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.4;margin:0 0 12px;font-weight:600}
+.ako{margin:0;font-size:16px}.need{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.need.many{background:color-mix(in srgb,var(--no) 14%,transparent);color:var(--no)}.alist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.alist li{position:relative;padding-left:20px}.alist li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--blue)}.alist .aen{display:block;font-size:18px;margin:0}.alist .ako{display:block;font-size:15px;color:var(--mute)}
+.note{margin-top:14px;background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.acts .reveal{grid-column:1/-1;background:var(--blue);color:var(--bg);border:0;font-weight:700;font-size:17px;border-radius:14px;min-height:54px}
+.acts .no,.acts .ok{border-radius:14px;min-height:54px;font-weight:700;font-size:16px;border:2px solid}
+.acts .no{color:var(--no);border-color:var(--no);background:transparent}
+.acts .ok{color:var(--ok);border-color:var(--ok);background:transparent}
+.done{text-align:center;padding:24px 8px}
+.done h2{font-size:28px;margin:0 0 8px}
+.done p{color:var(--mute);margin:0 0 18px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
+.opts .stl{flex-basis:100%;white-space:nowrap}.opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.opts select{font:inherit;font-size:16px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.small{font-size:13px;color:var(--mute);margin-top:22px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:640px){.top{padding-bottom:20px}.head{grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.head>div:first-child{grid-column:1/-1}.stats{margin-top:12px}.grid100{width:min(200px,52vw);gap:2px}.legend{font-size:12px;gap:8px}.modes{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top pad">
+  <div class="wrap head">
+    <div>
+      <h1>시민권 인터뷰 100문항</h1>
+      <p class="sub ver">N-400을 <b>2025년 10월 20일 전에</b> 접수한 분의 시험이에요 (10문제 중 6개 맞히면 합격). 인터뷰 날짜가 아니라 접수 날짜 기준이에요. <a id="verLink" href="128/">10월 20일 이후 접수했다면 → 128문항 새 시험</a></p>
+      <p class="sub" id="subT">매일 조금씩, 모르는 문제는 다시 나와요.</p>
+      <div class="stats">
+        <div class="stat"><b id="sKnown">0</b><span>외운 문제</span></div>
+        <div class="stat"><b id="sMiss">0</b><span>다시 볼 문제</span></div>
+        <div class="stat"><b id="sStreak">0일</b><span>연속 공부</span></div>
+        <div class="stat"><b id="sToday">0/10</b><span>오늘</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="grid100" id="grid" aria-label="100문항 진도"></div>
+      <div class="legend"><span style="--c:#4ade80">알아요</span><span style="--c:#ff7a6e">다시 보기</span><span style="--c:rgba(255,255,255,.3)">아직</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="pad main">
+  <div class="wrap">
+    <div class="modes" role="group" aria-label="공부 방법">
+      <button id="m-daily" aria-pressed="true">오늘의 문제</button>
+      <button id="m-miss" aria-pressed="false">틀린 문제만</button>
+      <button id="m-all" aria-pressed="false">전체 1–100</button>
+      <button id="m-shuffle" aria-pressed="false">전체 섞어서</button>
+    </div>
+    <section class="card" id="card" aria-live="polite"></section>
+    <div class="opts">
+      <label class="stl">사는 주 <select id="stateSel"><option value="">선택하세요</option><option value="AL">앨라배마 (Alabama)</option><option value="AK">알래스카 (Alaska)</option><option value="AZ">애리조나 (Arizona)</option><option value="AR">아칸소 (Arkansas)</option><option value="CA">캘리포니아 (California)</option><option value="CO">콜로라도 (Colorado)</option><option value="CT">코네티컷 (Connecticut)</option><option value="DE">델라웨어 (Delaware)</option><option value="FL">플로리다 (Florida)</option><option value="GA">조지아 (Georgia)</option><option value="HI">하와이 (Hawaii)</option><option value="ID">아이다호 (Idaho)</option><option value="IL">일리노이 (Illinois)</option><option value="IN">인디애나 (Indiana)</option><option value="IA">아이오와 (Iowa)</option><option value="KS">캔자스 (Kansas)</option><option value="KY">켄터키 (Kentucky)</option><option value="LA">루이지애나 (Louisiana)</option><option value="ME">메인 (Maine)</option><option value="MD">메릴랜드 (Maryland)</option><option value="MA">매사추세츠 (Massachusetts)</option><option value="MI">미시간 (Michigan)</option><option value="MN">미네소타 (Minnesota)</option><option value="MS">미시시피 (Mississippi)</option><option value="MO">미주리 (Missouri)</option><option value="MT">몬태나 (Montana)</option><option value="NE">네브래스카 (Nebraska)</option><option value="NV">네바다 (Nevada)</option><option value="NH">뉴햄프셔 (New Hampshire)</option><option value="NJ">뉴저지 (New Jersey)</option><option value="NM">뉴멕시코 (New Mexico)</option><option value="NY">뉴욕 (New York)</option><option value="NC">노스캐롤라이나 (North Carolina)</option><option value="ND">노스다코타 (North Dakota)</option><option value="OH">오하이오 (Ohio)</option><option value="OK">오클라호마 (Oklahoma)</option><option value="OR">오리건 (Oregon)</option><option value="PA">펜실베이니아 (Pennsylvania)</option><option value="RI">로드아일랜드 (Rhode Island)</option><option value="SC">사우스캐롤라이나 (South Carolina)</option><option value="SD">사우스다코타 (South Dakota)</option><option value="TN">테네시 (Tennessee)</option><option value="TX">텍사스 (Texas)</option><option value="UT">유타 (Utah)</option><option value="VT">버몬트 (Vermont)</option><option value="VA">버지니아 (Virginia)</option><option value="WA">워싱턴주 (Washington)</option><option value="WV">웨스트버지니아 (West Virginia)</option><option value="WI">위스콘신 (Wisconsin)</option><option value="WY">와이오밍 (Wyoming)</option><option value="DC">워싱턴 D.C. (District of Columbia)</option><option value="PR">푸에르토리코 (Puerto Rico)</option><option value="GU">괌 (Guam)</option><option value="VI">미국령 버진아일랜드 (U.S. Virgin Islands)</option><option value="MP">북마리아나 제도 (Northern Mariana Islands)</option><option value="AS">아메리칸사모아 (American Samoa)</option></select></label>
+      <label>하루 문제 수 <select id="dailyN"><option selected>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></label>
+      <label><input type="checkbox" id="autoSpeak"> 문제 나오면 영어로 읽어주기</label>
+      <label><input type="checkbox" id="hideKo"> 한국어 질문 숨기기 (듣기 연습)</label>
+    </div>
+    <p class="small" id="saveNote">진도는 자동 저장돼요.</p>
+    <p class="small">개인이 만든 비공식 공부용 앱이에요. USCIS(미국 이민국)와는 관계가 없어요. 상원의원·하원의원·주지사·주도처럼 사는 주와 시기에 따라 바뀌는 답은 2026년 12월 기준이니, 인터뷰 전에 <a href="https://www.uscis.gov/citizenship/testupdates">uscis.gov/citizenship/testupdates</a>에서 본인 주 기준으로 꼭 확인하세요.</p>
+  </div>
+</main>
+
+<script>
+{
+const RAW = `What is the supreme law of the land?|미국 최고의 법은 무엇입니까?|the Constitution|헌법|
+What does the Constitution do?|미국 헌법이 하는 일은 무엇입니까?|sets up the government / defines the government / protects basic rights of Americans|정부를 구성한다 / 정부를 정의한다 / 미국인의 기본 권리를 보호한다|
+The idea of self-government is in the first three words of the Constitution. What are these words?|자치의 이념은 헌법의 처음 세 단어에 나와 있습니다. 그 단어들은 무엇입니까?|We the People|우리 국민|
+What is an amendment?|헌법 개정안은 무엇입니까?|a change (to the Constitution) / an addition (to the Constitution)|헌법의 변경 / 헌법에 추가|
+What do we call the first ten amendments to the Constitution?|헌법 개정안 중 처음 10개를 무엇이라고 부릅니까?|the Bill of Rights|권리장전|
+What is one right or freedom from the First Amendment?|수정헌법 제1조의 자유 또는 권리 중 하나는 무엇입니까?|speech / religion / assembly / press / petition the government|언론 / 종교 / 집회 / 출판 / 정부에 청원|
+How many amendments does the Constitution have?|헌법에는 몇 개의 개정안이 있습니까?|twenty-seven (27)|27개|
+What did the Declaration of Independence do?|독립선언서는 무엇을 했습니까?|announced our independence (from Great Britain) / declared our independence (from Great Britain) / said that the United States is free (from Great Britain)|영국으로부터의 독립을 알림 / 독립을 선포함 / 미국이 영국으로부터 자유롭다고 말함|
+What are two rights in the Declaration of Independence?|독립선언서에 나오는 권리 두 가지는 무엇입니까?|life / liberty / pursuit of happiness|생명 / 자유 / 행복 추구|
+What is freedom of religion?|종교의 자유는 무엇입니까?|You can practice any religion, or not practice a religion.|어떤 종교든 가질 수 있고, 종교를 갖지 않아도 된다.|
+What is the economic system in the United States?|미국의 경제 체제는 무엇입니까?|capitalist economy / market economy|자본주의 경제 / 시장 경제|
+What is the "rule of law"?|법치주의란 무엇입니까?|Everyone must follow the law. / Leaders must obey the law. / Government must obey the law. / No one is above the law.|모든 사람은 법을 따라야 한다 / 지도자도 법을 지켜야 한다 / 정부도 법을 지켜야 한다 / 누구도 법 위에 있지 않다|
+Name one branch or part of the government.|정부의 부(府) 중 하나를 말하십시오.|Congress / legislative / President / executive / the courts / judicial|의회 / 입법부 / 대통령 / 행정부 / 법원 / 사법부|
+What stops one branch of government from becoming too powerful?|정부의 한 부가 너무 강해지는 것을 무엇이 막습니까?|checks and balances / separation of powers|견제와 균형 / 삼권 분립|
+Who is in charge of the executive branch?|행정부의 책임자는 누구입니까?|the President|대통령|
+Who makes federal laws?|누가 연방 법을 만듭니까?|Congress / Senate and House (of Representatives) / (U.S. or national) legislature|의회 / 상원과 하원 / 입법부|
+What are the two parts of the U.S. Congress?|미국 의회의 두 부분은 무엇입니까?|the Senate and House (of Representatives)|상원과 하원|
+How many U.S. Senators are there?|미국 상원의원은 몇 명입니까?|one hundred (100)|100명|
+We elect a U.S. Senator for how many years?|상원의원의 임기는 몇 년입니까?|six (6)|6년|
+Who is one of your state's U.S. Senators now?|당신 주의 현재 연방 상원의원 중 한 명은 누구입니까?|Brian Schatz / Mazie Hirono|브라이언 샤츠 / 메이지 히로노|하와이 기준이에요. 한 명만 말하면 돼요.
+The House of Representatives has how many voting members?|하원에는 투표권 있는 의원이 몇 명입니까?|four hundred thirty-five (435)|435명|
+We elect a U.S. Representative for how many years?|하원의원의 임기는 몇 년입니까?|two (2)|2년|
+Name your U.S. Representative.|당신 지역구의 연방 하원의원 이름을 말하십시오.|Ed Case (1st district) / Jill Tokuda (2nd district)|에드 케이스 (1지구) / 질 토쿠다 (2지구)|자기 지역구 의원 한 명만 외우세요. 호놀룰루 시내(1지구)는 Ed Case, 그 외 오아후 일부와 이웃섬(2지구)은 Jill Tokuda. 두 분 모두 2026년 11월 재선됐어요.
+Who does a U.S. Senator represent?|연방 상원의원은 누구를 대표합니까?|all people of the state|그 주의 모든 사람들|
+Why do some states have more Representatives than other states?|왜 어떤 주는 다른 주보다 하원의원이 많습니까?|(because of) the state's population / (because) they have more people / (because) some states have more people|주의 인구 때문에 / 사람이 더 많기 때문에|
+We elect a President for how many years?|대통령의 임기는 몇 년입니까?|four (4)|4년|
+In what month do we vote for President?|대통령 선거는 몇 월에 합니까?|November|11월|
+What is the name of the President of the United States now?|현재 미국 대통령의 이름은 무엇입니까?|Donald Trump / Trump|도널드 트럼프|
+What is the name of the Vice President of the United States now?|현재 미국 부통령의 이름은 무엇입니까?|JD Vance / Vance|J.D. 밴스|
+If the President can no longer serve, who becomes President?|대통령이 더 이상 직무를 할 수 없으면 누가 대통령이 됩니까?|the Vice President|부통령|
+If both the President and the Vice President can no longer serve, who becomes President?|대통령과 부통령 모두 직무를 할 수 없으면 누가 대통령이 됩니까?|the Speaker of the House|하원의장|
+Who is the Commander in Chief of the military?|군 최고 통수권자는 누구입니까?|the President|대통령|
+Who signs bills to become laws?|법안에 서명해 법으로 만드는 사람은 누구입니까?|the President|대통령|
+Who vetoes bills?|법안에 거부권을 행사하는 사람은 누구입니까?|the President|대통령|
+What does the President's Cabinet do?|대통령 내각은 무슨 일을 합니까?|advises the President|대통령에게 조언한다|
+What are two Cabinet-level positions?|내각급 직책 두 가지를 말하십시오.|Secretary of Agriculture / Secretary of Commerce / Secretary of Defense / Secretary of Education / Secretary of Energy / Secretary of Health and Human Services / Secretary of Homeland Security / Secretary of Housing and Urban Development / Secretary of the Interior / Secretary of Labor / Secretary of State / Secretary of Transportation / Secretary of the Treasury / Secretary of Veterans Affairs / Attorney General / Vice President|농무장관 / 상무장관 / 국방장관 / 교육장관 / 에너지장관 / 보건복지장관 / 국토안보장관 / 주택도시개발장관 / 내무장관 / 노동장관 / 국무장관 / 교통장관 / 재무장관 / 보훈장관 / 법무장관 / 부통령|쉬운 두 개만 외워도 돼요: Secretary of State, Secretary of Defense.
+What does the judicial branch do?|사법부는 무슨 일을 합니까?|reviews laws / explains laws / resolves disputes (disagreements) / decides if a law goes against the Constitution|법을 검토 / 법을 해석 / 분쟁을 해결 / 법이 헌법에 어긋나는지 판단|
+What is the highest court in the United States?|미국의 최고 법원은 무엇입니까?|the Supreme Court|대법원|
+How many justices are on the Supreme Court?|대법원 판사는 몇 명입니까?|nine (9)|9명|
+Who is the Chief Justice of the United States now?|현재 미국 대법원장은 누구입니까?|John Roberts (John G. Roberts, Jr.)|존 로버츠|
+Under our Constitution, some powers belong to the federal government. What is one power of the federal government?|헌법상 일부 권한은 연방정부에 있습니다. 연방정부의 권한 하나를 말하십시오.|to print money / to declare war / to create an army / to make treaties|화폐 발행 / 전쟁 선포 / 군대 창설 / 조약 체결|
+Under our Constitution, some powers belong to the states. What is one power of the states?|헌법상 일부 권한은 주에 있습니다. 주정부의 권한 하나를 말하십시오.|provide schooling and education / provide protection (police) / provide safety (fire departments) / give a driver's license / approve zoning and land use|학교·교육 제공 / 치안(경찰) / 안전(소방) / 운전면허 발급 / 용도지역·토지 이용 승인|
+Who is the Governor of your state now?|현재 당신 주의 주지사는 누구입니까?|Josh Green|조시 그린|하와이 기준. 2026년 11월 재선돼 계속 주지사예요.
+What is the capital of your state?|당신 주의 주도(수도)는 어디입니까?|Honolulu|호놀룰루|하와이 기준이에요.
+What are the two major political parties in the United States?|미국의 2대 정당은 무엇입니까?|Democratic and Republican|민주당과 공화당|
+What is the political party of the President now?|현재 대통령의 소속 정당은 무엇입니까?|Republican (Party)|공화당|
+What is the name of the Speaker of the House of Representatives now?|현재 하원의장의 이름은 무엇입니까?|Mike Johnson|마이크 존슨|2027년 1월 3일 새 의회가 시작되면 Hakeem Jeffries(하킴 제프리스)로 바뀔 예정이에요. 인터뷰가 그 이후라면 Jeffries로 답하세요.
+There are four amendments to the Constitution about who can vote. Describe one of them.|헌법에는 투표권에 관한 개정안이 네 개 있습니다. 하나를 설명하십시오.|Citizens eighteen (18) and older (can vote). / You don't have to pay (a poll tax) to vote. / Any citizen can vote. (Women and men can vote.) / A male citizen of any race (can vote).|18세 이상 시민은 투표할 수 있다 / 투표하려고 세금(인두세)을 낼 필요 없다 / 모든 시민(남녀)은 투표할 수 있다 / 모든 인종의 남성 시민은 투표할 수 있다|
+What is one responsibility that is only for United States citizens?|미국 시민만의 의무 하나는 무엇입니까?|serve on a jury / vote in a federal election|배심원으로 봉사 / 연방 선거 투표|
+Name one right only for United States citizens.|미국 시민만의 권리 하나를 말하십시오.|vote in a federal election / run for federal office|연방 선거 투표 / 연방 공직 출마|
+What are two rights of everyone living in the United States?|미국에 사는 모든 사람의 권리 두 가지는 무엇입니까?|freedom of expression / freedom of speech / freedom of assembly / freedom to petition the government / freedom of religion / the right to bear arms|표현의 자유 / 언론의 자유 / 집회의 자유 / 청원의 자유 / 종교의 자유 / 무기 소지 권리|
+What do we show loyalty to when we say the Pledge of Allegiance?|국기에 대한 맹세를 할 때 무엇에 충성을 보입니까?|the United States / the flag|미국 / 성조기|
+What is one promise you make when you become a United States citizen?|미국 시민이 될 때 하는 약속 하나는 무엇입니까?|give up loyalty to other countries / defend the Constitution and laws of the United States / obey the laws of the United States / serve in the U.S. military (if needed) / serve (do important work for) the nation (if needed) / be loyal to the United States|다른 나라에 대한 충성 포기 / 미국 헌법과 법 수호 / 미국 법 준수 / (필요시) 군 복무 / (필요시) 국가를 위해 봉사 / 미국에 충성|
+How old do citizens have to be to vote for President?|대통령 선거에 투표하려면 몇 살이어야 합니까?|eighteen (18) and older|18세 이상|
+What are two ways that Americans can participate in their democracy?|미국인이 민주주의에 참여하는 방법 두 가지는 무엇입니까?|vote / join a political party / help with a campaign / join a civic group / join a community group / give an elected official your opinion on an issue / call Senators and Representatives / publicly support or oppose an issue or policy / run for office / write to a newspaper|투표 / 정당 가입 / 선거운동 돕기 / 시민단체 가입 / 지역단체 가입 / 선출직에게 의견 전달 / 상·하원의원에게 전화 / 정책에 공개 지지·반대 / 공직 출마 / 신문에 기고|
+When is the last day you can send in federal income tax forms?|연방 소득세 신고 마감일은 언제입니까?|April 15|4월 15일|
+When must all men register for the Selective Service?|모든 남성은 언제 징병 등록(Selective Service)을 해야 합니까?|at age eighteen (18) / between eighteen (18) and twenty-six (26)|18세 때 / 18세에서 26세 사이|
+What is one reason colonists came to America?|식민지 개척자들이 미국에 온 이유 하나는 무엇입니까?|freedom / political liberty / religious freedom / economic opportunity / practice their religion / escape persecution|자유 / 정치적 자유 / 종교의 자유 / 경제적 기회 / 신앙생활 / 박해를 피해서|
+Who lived in America before the Europeans arrived?|유럽인이 오기 전 미국에는 누가 살았습니까?|American Indians / Native Americans|아메리칸 인디언 / 미국 원주민|
+What group of people was taken to America and sold as slaves?|미국에 끌려와 노예로 팔린 사람들은 누구입니까?|Africans / people from Africa|아프리카인|
+Why did the colonists fight the British?|식민지 사람들은 왜 영국과 싸웠습니까?|because of high taxes (taxation without representation) / because the British army stayed in their houses (boarding, quartering) / because they didn't have self-government|높은 세금(대표 없는 과세) 때문에 / 영국군이 집에 머물러서 / 자치권이 없어서|
+Who wrote the Declaration of Independence?|독립선언서는 누가 썼습니까?|(Thomas) Jefferson|(토머스) 제퍼슨|
+When was the Declaration of Independence adopted?|독립선언서는 언제 채택되었습니까?|July 4, 1776|1776년 7월 4일|
+There were 13 original states. Name three.|처음 13개 주가 있었습니다. 세 개를 말하십시오.|New Hampshire / Massachusetts / Rhode Island / Connecticut / New York / New Jersey / Pennsylvania / Delaware / Maryland / Virginia / North Carolina / South Carolina / Georgia|뉴햄프셔 / 매사추세츠 / 로드아일랜드 / 코네티컷 / 뉴욕 / 뉴저지 / 펜실베이니아 / 델라웨어 / 메릴랜드 / 버지니아 / 노스캐롤라이나 / 사우스캐롤라이나 / 조지아|쉬운 세 개: New York, New Jersey, Georgia.
+What happened at the Constitutional Convention?|제헌회의에서 무슨 일이 있었습니까?|The Constitution was written. / The Founding Fathers wrote the Constitution.|헌법이 작성됨 / 건국의 아버지들이 헌법을 씀|
+When was the Constitution written?|헌법은 언제 쓰였습니까?|1787|1787년|
+The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.|연방주의자 논설(Federalist Papers)은 헌법 통과를 지지했습니다. 저자 한 명을 말하십시오.|(James) Madison / (Alexander) Hamilton / (John) Jay / Publius|(제임스) 매디슨 / (알렉산더) 해밀턴 / (존) 제이 / 퍼블리어스|
+What is one thing Benjamin Franklin is famous for?|벤저민 프랭클린이 유명한 이유 하나는 무엇입니까?|U.S. diplomat / oldest member of the Constitutional Convention / first Postmaster General of the United States / writer of "Poor Richard's Almanac" / started the first free libraries|미국 외교관 / 제헌회의 최고령 위원 / 초대 우정장관 / "가난한 리처드의 달력" 저자 / 최초의 무료 도서관 설립|
+Who is the "Father of Our Country"?|"건국의 아버지"는 누구입니까?|(George) Washington|(조지) 워싱턴|
+Who was the first President?|초대 대통령은 누구입니까?|(George) Washington|(조지) 워싱턴|
+What territory did the United States buy from France in 1803?|1803년 미국이 프랑스에서 산 땅은 어디입니까?|the Louisiana Territory / Louisiana|루이지애나 영토|
+Name one war fought by the United States in the 1800s.|1800년대에 미국이 싸운 전쟁 하나를 말하십시오.|War of 1812 / Mexican-American War / Civil War / Spanish-American War|1812년 전쟁 / 멕시코-미국 전쟁 / 남북전쟁 / 스페인-미국 전쟁|
+Name the U.S. war between the North and the South.|미국 북부와 남부 사이의 전쟁 이름은 무엇입니까?|the Civil War / the War between the States|남북전쟁|
+Name one problem that led to the Civil War.|남북전쟁의 원인 하나를 말하십시오.|slavery / economic reasons / states' rights|노예제 / 경제적 이유 / 주의 권리|
+What was one important thing that Abraham Lincoln did?|에이브러햄 링컨이 한 중요한 일 하나는 무엇입니까?|freed the slaves (Emancipation Proclamation) / saved (or preserved) the Union / led the United States during the Civil War|노예 해방(노예해방선언) / 연방을 지킴 / 남북전쟁 동안 미국을 이끎|
+What did the Emancipation Proclamation do?|노예해방선언은 무엇을 했습니까?|freed the slaves / freed slaves in the Confederacy / freed slaves in the Confederate states / freed slaves in most Southern states|노예를 해방함 / 남부연합의 노예를 해방함 / 대부분의 남부 주 노예를 해방함|
+What did Susan B. Anthony do?|수전 B. 앤서니는 무엇을 했습니까?|fought for women's rights / fought for civil rights|여성 권리를 위해 싸움 / 민권을 위해 싸움|
+Name one war fought by the United States in the 1900s.|1900년대에 미국이 싸운 전쟁 하나를 말하십시오.|World War I / World War II / Korean War / Vietnam War / (Persian) Gulf War|1차 세계대전 / 2차 세계대전 / 한국전쟁 / 베트남전쟁 / 걸프전쟁|
+Who was President during World War I?|1차 세계대전 때 대통령은 누구였습니까?|(Woodrow) Wilson|(우드로) 윌슨|
+Who was President during the Great Depression and World War II?|대공황과 2차 세계대전 때 대통령은 누구였습니까?|(Franklin) Roosevelt|(프랭클린) 루스벨트|
+Who did the United States fight in World War II?|2차 세계대전에서 미국은 누구와 싸웠습니까?|Japan, Germany, and Italy|일본, 독일, 이탈리아|
+Before he was President, Eisenhower was a general. What war was he in?|아이젠하워는 대통령이 되기 전 장군이었습니다. 어느 전쟁에 참전했습니까?|World War II|2차 세계대전|
+During the Cold War, what was the main concern of the United States?|냉전 시기 미국의 주된 걱정은 무엇이었습니까?|Communism|공산주의|
+What movement tried to end racial discrimination?|인종 차별을 끝내려 한 운동은 무엇입니까?|civil rights (movement)|민권 운동|
+What did Martin Luther King, Jr. do?|마틴 루터 킹 주니어는 무엇을 했습니까?|fought for civil rights / worked for equality for all Americans|민권을 위해 싸움 / 모든 미국인의 평등을 위해 일함|
+What major event happened on September 11, 2001, in the United States?|2001년 9월 11일 미국에서 일어난 큰 사건은 무엇입니까?|Terrorists attacked the United States.|테러리스트가 미국을 공격함|
+Name one American Indian tribe in the United States.|미국의 인디언 부족 하나를 말하십시오.|Cherokee / Navajo / Sioux / Chippewa / Choctaw / Pueblo / Apache / Iroquois / Creek / Blackfeet / Seminole / Cheyenne / Arawak / Shawnee / Mohegan / Huron / Oneida / Lakota / Crow / Teton / Hopi / Inuit|체로키 / 나바호 / 수 / 치페와 / 촉토 / 푸에블로 / 아파치 / 이로쿼이 / 크리크 / 블랙풋 / 세미놀 / 샤이엔 / 아라와크 / 쇼니 / 모히건 / 휴런 / 오나이다 / 라코타 / 크로 / 티턴 / 호피 / 이누이트|쉬운 하나: Cherokee 또는 Navajo.
+Name one of the two longest rivers in the United States.|미국에서 가장 긴 두 강 중 하나를 말하십시오.|Missouri (River) / Mississippi (River)|미주리 강 / 미시시피 강|
+What ocean is on the West Coast of the United States?|미국 서해안에 있는 바다는 무엇입니까?|Pacific (Ocean)|태평양|
+What ocean is on the East Coast of the United States?|미국 동해안에 있는 바다는 무엇입니까?|Atlantic (Ocean)|대서양|
+Name one U.S. territory.|미국 영토(준주) 하나를 말하십시오.|Puerto Rico / U.S. Virgin Islands / American Samoa / Northern Mariana Islands / Guam|푸에르토리코 / 미국령 버진아일랜드 / 아메리칸사모아 / 북마리아나 제도 / 괌|
+Name one state that borders Canada.|캐나다와 국경을 접한 주 하나를 말하십시오.|Maine / New Hampshire / Vermont / New York / Pennsylvania / Ohio / Michigan / Minnesota / North Dakota / Montana / Idaho / Washington / Alaska|메인 / 뉴햄프셔 / 버몬트 / 뉴욕 / 펜실베이니아 / 오하이오 / 미시간 / 미네소타 / 노스다코타 / 몬태나 / 아이다호 / 워싱턴 / 알래스카|
+Name one state that borders Mexico.|멕시코와 국경을 접한 주 하나를 말하십시오.|California / Arizona / New Mexico / Texas|캘리포니아 / 애리조나 / 뉴멕시코 / 텍사스|
+What is the capital of the United States?|미국의 수도는 어디입니까?|Washington, D.C.|워싱턴 D.C.|
+Where is the Statue of Liberty?|자유의 여신상은 어디에 있습니까?|New York (Harbor) / Liberty Island (also: New Jersey, near New York City, on the Hudson River)|뉴욕 항 / 리버티 섬 (뉴저지, 뉴욕시 근처, 허드슨 강도 정답)|
+Why does the flag have 13 stripes?|성조기에는 왜 줄이 13개입니까?|because there were 13 original colonies / because the stripes represent the original colonies|처음 식민지가 13개였기 때문 / 줄이 처음 식민지를 상징하기 때문|
+Why does the flag have 50 stars?|성조기에는 왜 별이 50개입니까?|because there is one star for each state / because each star represents a state / because there are 50 states|주마다 별이 하나씩이라서 / 별 하나가 한 주를 상징해서 / 주가 50개라서|
+What is the name of the national anthem?|미국 국가의 이름은 무엇입니까?|The Star-Spangled Banner|성조기여 영원하라 (스타 스팽글드 배너)|
+When do we celebrate Independence Day?|독립기념일은 언제입니까?|July 4|7월 4일|
+Name two national U.S. holidays.|미국의 국경일 두 개를 말하십시오.|New Year's Day / Martin Luther King, Jr. Day / Presidents' Day / Memorial Day / Independence Day / Labor Day / Columbus Day / Veterans Day / Thanksgiving / Christmas|새해 / 마틴 루터 킹 주니어의 날 / 대통령의 날 / 메모리얼 데이 / 독립기념일 / 노동절 / 콜럼버스의 날 / 재향군인의 날 / 추수감사절 / 크리스마스|쉬운 두 개: Thanksgiving, Christmas.`;
+const Q = RAW.split("\n").map((l,i)=>{const p=l.split("|");return {n:i+1,qe:p[0],qk:p[1],ae:p[2],ak:p[3],note:p[4]||""}});
+
+const LS="civics100.v1";
+const STATES=[["AL", "Alabama", "앨라배마", "Montgomery", "Kay Ivey", "Tommy Tuberville", "Tommy Tuberville", "Katie Britt", "Tommy Tuberville", "Barry Moore"], ["AK", "Alaska", "알래스카", "Juneau", "Mike Dunleavy", "Jonathan Kreiss-Tomkins", "Lisa Murkowski", "Dan Sullivan", "Dan Sullivan", "Mary Peltola"], ["AZ", "Arizona", "애리조나", "Phoenix", "Katie Hobbs", "Katie Hobbs", "Mark Kelly", "Ruben Gallego", "", ""], ["AR", "Arkansas", "아칸소", "Little Rock", "Sarah Huckabee Sanders", "Sarah Huckabee Sanders", "John Boozman", "Tom Cotton", "Tom Cotton", "Tom Cotton"], ["CA", "California", "캘리포니아", "Sacramento", "Gavin Newsom", "Xavier Becerra", "Alex Padilla", "Adam Schiff", "", ""], ["CO", "Colorado", "콜로라도", "Denver", "Jared Polis", "Phil Weiser", "Michael Bennet", "John Hickenlooper", "John Hickenlooper", "John Hickenlooper"], ["CT", "Connecticut", "코네티컷", "Hartford", "Ned Lamont", "Ned Lamont", "Richard Blumenthal", "Chris Murphy", "", ""], ["DE", "Delaware", "델라웨어", "Dover", "Matt Meyer", "", "Chris Coons", "Lisa Blunt Rochester", "Chris Coons", "Chris Coons"], ["FL", "Florida", "플로리다", "Tallahassee", "Ron DeSantis", "Byron Donalds", "Rick Scott", "Ashley Moody", "Ashley Moody", "Ashley Moody"], ["GA", "Georgia", "조지아", "Atlanta", "Brian Kemp", "Keisha Lance Bottoms", "Jon Ossoff", "Raphael Warnock", "Jon Ossoff", "Jon Ossoff"], ["HI", "Hawaii", "하와이", "Honolulu", "Josh Green", "Josh Green", "Brian Schatz", "Mazie Hirono", "", ""], ["ID", "Idaho", "아이다호", "Boise", "Brad Little", "Brad Little", "Mike Crapo", "Jim Risch", "Jim Risch", "Jim Risch"], ["IL", "Illinois", "일리노이", "Springfield", "JB Pritzker", "JB Pritzker", "Dick Durbin", "Tammy Duckworth", "Dick Durbin", "Juliana Stratton"], ["IN", "Indiana", "인디애나", "Indianapolis", "Mike Braun", "", "Todd Young", "Jim Banks", "", ""], ["IA", "Iowa", "아이오와", "Des Moines", "Kim Reynolds", "Rob Sand", "Chuck Grassley", "Joni Ernst", "Joni Ernst", "Josh Turek"], ["KS", "Kansas", "캔자스", "Topeka", "Laura Kelly", "Cindy Holscher", "Jerry Moran", "Roger Marshall", "Roger Marshall", "Adam Hamilton"], ["KY", "Kentucky", "켄터키", "Frankfort", "Andy Beshear", "", "Mitch McConnell", "Rand Paul", "Mitch McConnell", "Andy Barr"], ["LA", "Louisiana", "루이지애나", "Baton Rouge", "Jeff Landry", "", "Bill Cassidy", "John Kennedy", "Bill Cassidy", "Julia Letlow"], ["ME", "Maine", "메인", "Augusta", "Janet Mills", "Hannah Pingree", "Susan Collins", "Angus King", "Susan Collins", "Troy Jackson"], ["MD", "Maryland", "메릴랜드", "Annapolis", "Wes Moore", "Wes Moore", "Chris Van Hollen", "Angela Alsobrooks", "", ""], ["MA", "Massachusetts", "매사추세츠", "Boston", "Maura Healey", "Maura Healey", "Elizabeth Warren", "Ed Markey", "Ed Markey", "Ed Markey"], ["MI", "Michigan", "미시간", "Lansing", "Gretchen Whitmer", "Jocelyn Benson", "Gary Peters", "Elissa Slotkin", "Gary Peters", "Abdul El-Sayed"], ["MN", "Minnesota", "미네소타", "Saint Paul", "Tim Walz", "Amy Klobuchar", "Amy Klobuchar", "Tina Smith", "Tina Smith", "Peggy Flanagan"], ["MS", "Mississippi", "미시시피", "Jackson", "Tate Reeves", "", "Roger Wicker", "Cindy Hyde-Smith", "Cindy Hyde-Smith", "Scott Colom"], ["MO", "Missouri", "미주리", "Jefferson City", "Mike Kehoe", "", "Josh Hawley", "Eric Schmitt", "", ""], ["MT", "Montana", "몬태나", "Helena", "Greg Gianforte", "", "Steve Daines", "Tim Sheehy", "Steve Daines", "Kurt Alme"], ["NE", "Nebraska", "네브래스카", "Lincoln", "Jim Pillen", "Jim Pillen", "Deb Fischer", "Pete Ricketts", "Pete Ricketts", "Pete Ricketts"], ["NV", "Nevada", "네바다", "Carson City", "Joe Lombardo", "Aaron Ford", "Catherine Cortez Masto", "Jacky Rosen", "", ""], ["NH", "New Hampshire", "뉴햄프셔", "Concord", "Kelly Ayotte", "Kelly Ayotte", "Jeanne Shaheen", "Maggie Hassan", "Jeanne Shaheen", "Chris Pappas"], ["NJ", "New Jersey", "뉴저지", "Trenton", "Mikie Sherrill", "", "Cory Booker", "Andy Kim", "Cory Booker", "Cory Booker"], ["NM", "New Mexico", "뉴멕시코", "Santa Fe", "Michelle Lujan Grisham", "Deb Haaland", "Martin Heinrich", "Ben Ray Luján", "Ben Ray Luján", "Ben Ray Luján"], ["NY", "New York", "뉴욕", "Albany", "Kathy Hochul", "Kathy Hochul", "Chuck Schumer", "Kirsten Gillibrand", "", ""], ["NC", "North Carolina", "노스캐롤라이나", "Raleigh", "Josh Stein", "", "Thom Tillis", "Ted Budd", "Thom Tillis", "Roy Cooper"], ["ND", "North Dakota", "노스다코타", "Bismarck", "Kelly Armstrong", "", "John Hoeven", "Kevin Cramer", "", ""], ["OH", "Ohio", "오하이오", "Columbus", "Mike DeWine", "Amy Acton", "Bernie Moreno", "Jon Husted", "Jon Husted", "Sherrod Brown"], ["OK", "Oklahoma", "오클라호마", "Oklahoma City", "Kevin Stitt", "Mike Mazzei", "James Lankford", "Alan Armstrong", "Alan Armstrong", "Kevin Hern"], ["OR", "Oregon", "오리건", "Salem", "Tina Kotek", "Tina Kotek", "Ron Wyden", "Jeff Merkley", "Jeff Merkley", "Jeff Merkley"], ["PA", "Pennsylvania", "펜실베이니아", "Harrisburg", "Josh Shapiro", "Josh Shapiro", "John Fetterman", "Dave McCormick", "", ""], ["RI", "Rhode Island", "로드아일랜드", "Providence", "Dan McKee", "Helena Foulkes", "Jack Reed", "Sheldon Whitehouse", "Jack Reed", "Jack Reed"], ["SC", "South Carolina", "사우스캐롤라이나", "Columbia", "Henry McMaster", "Alan Wilson", "Tim Scott", "Darline Graham", "Darline Graham", "Annie Andrews"], ["SD", "South Dakota", "사우스다코타", "Pierre", "Larry Rhoden", "Larry Rhoden", "John Thune", "Mike Rounds", "Mike Rounds", "Mike Rounds"], ["TN", "Tennessee", "테네시", "Nashville", "Bill Lee", "Marsha Blackburn", "Marsha Blackburn", "Bill Hagerty", "Bill Hagerty", "Bill Hagerty"], ["TX", "Texas", "텍사스", "Austin", "Greg Abbott", "Gina Hinojosa", "John Cornyn", "Ted Cruz", "John Cornyn", "James Talarico"], ["UT", "Utah", "유타", "Salt Lake City", "Spencer Cox", "", "Mike Lee", "John Curtis", "", ""], ["VT", "Vermont", "버몬트", "Montpelier", "Phil Scott", "Phil Scott", "Bernie Sanders", "Peter Welch", "", ""], ["VA", "Virginia", "버지니아", "Richmond", "Abigail Spanberger", "", "Mark Warner", "Tim Kaine", "Mark Warner", "Mark Warner"], ["WA", "Washington", "워싱턴주", "Olympia", "Bob Ferguson", "", "Patty Murray", "Maria Cantwell", "", ""], ["WV", "West Virginia", "웨스트버지니아", "Charleston", "Patrick Morrisey", "", "Shelley Moore Capito", "Jim Justice", "Shelley Moore Capito", "Shelley Moore Capito"], ["WI", "Wisconsin", "위스콘신", "Madison", "Tony Evers", "David Crowley", "Ron Johnson", "Tammy Baldwin", "", ""], ["WY", "Wyoming", "와이오밍", "Cheyenne", "Mark Gordon", "Eric Barlow", "John Barrasso", "Cynthia Lummis", "Cynthia Lummis", "Harriet Hageman"], ["DC", "District of Columbia", "워싱턴 D.C.", "-", "-", "", "", "", "", ""], ["PR", "Puerto Rico", "푸에르토리코", "San Juan", "Jenniffer González-Colón", "", "", "", "", ""], ["GU", "Guam", "괌", "Hagåtña", "Lou Leon Guerrero", "?", "", "", "", ""], ["VI", "U.S. Virgin Islands", "미국령 버진아일랜드", "Charlotte Amalie", "Albert Bryan Jr.", "?", "", "", "", ""], ["MP", "Northern Mariana Islands", "북마리아나 제도", "Saipan", "David M. Apatang", "?", "", "", "", ""], ["AS", "American Samoa", "아메리칸사모아", "Pago Pago", "Pula Nikolao Pula", "", "", "", "", ""]].map(r=>({c:r[0],en:r[1],ko:r[2],cap:r[3],gov:r[4],govN:r[5],s1:r[6],s2:r[7],up:r[8],win:r[9]}));
+const TERR=["PR","GU","VI","MP","AS"];
+const SQ={sen:20,rep:23,gov:43,cap:44};
+function adj(q){
+  if(![SQ.sen,SQ.rep,SQ.gov,SQ.cap].includes(q.n))return q;
+  const st=STATES.find(x=>x.c===S.state);
+  if(!st)return Object.assign({},q,{ae:"Choose your state below",ak:"아래 설정에서 ‘사는 주’를 고르면 내 주 기준 답이 나와요.",note:""});
+  const isDC=st.c==="DC",isT=TERR.includes(st.c),o=Object.assign({},q);
+  if(q.n===SQ.sen){
+    if(isDC||isT){o.ae=(isDC?"D.C.":st.en)+" has no U.S. Senators.";o.ak=(isDC?"D.C.":st.ko)+"에는 연방 상원의원이 없다고 답하면 돼요.";o.note="";return o}
+    o.ae=st.s1+" / "+st.s2;o.ak=st.s1+" / "+st.s2;
+    const safe=st.up===st.s1?st.s2:st.s1;
+    if(st.c==="MN")o.note="Amy Klobuchar는 2027년 1월 주지사로 취임해 상원을 떠나고, Tina Smith 자리는 2026년 선거에서 당선된 Peggy Flanagan이 2027년 1월 3일부터 맡아요. 인터뷰가 그 이후라면 Peggy Flanagan으로 답하거나 새로 임명된 상원의원을 확인하세요.";
+    else if(st.c==="TN")o.note="Marsha Blackburn은 2027년 1월 주지사로 취임해 상원을 떠나요. Bill Hagerty는 재선돼 계속 상원의원이니 Bill Hagerty를 외우는 게 안전해요.";
+    else if(!st.up)o.note=st.ko+" 기준. 한 명만 말하면 돼요.";
+    else if(st.win===st.up)o.note=st.ko+" 기준. 한 명만 말하면 돼요. "+st.up+"는 2026년 11월 재선돼 두 분 모두 2027년 이후에도 계속 상원의원이에요.";
+    else o.note=st.ko+" 기준. 한 명만 말하면 돼요. "+st.up+" 자리는 2026년 11월 선거에서 "+st.win+"가 당선돼 2027년 1월 3일에 바뀌어요. 헷갈리지 않게 "+safe+"를 외우세요.";
+    return o}
+  if(q.n===SQ.rep){
+    if(st.c==="HI")return q;
+    if(isDC||isT){o.ae="Name your Delegate"+(st.c==="PR"?" (Resident Commissioner)":"");o.ak=(isDC?"D.C.":st.ko)+"는 투표권 없는 하원 대표("+(st.c==="PR"?"상주 위원":"Delegate")+")의 이름을 말하면 돼요.";}
+    else{o.ae="Answers will vary (your district's Representative)";o.ak="내 지역구 하원의원 이름을 외우세요.";}
+    o.note="house.gov 첫 화면에서 ZIP 코드를 넣으면 내 의원을 찾을 수 있어요. 2026년 11월 선거 결과로 2027년 1월 3일에 바뀔 수 있으니 인터뷰 전에 다시 확인하세요.";return o}
+  if(q.n===SQ.gov){
+    if(isDC){o.ae="D.C. does not have a governor.";o.ak="D.C.에는 주지사가 없다고 답하면 돼요.";o.note="";return o}
+    o.ae=st.gov;o.ak=st.gov;
+    o.note=!st.govN?st.ko+" 기준이에요.":st.govN===st.gov?st.ko+" 기준. 2026년 11월 재선돼 계속 주지사예요.":st.govN==="?"?st.ko+" 기준. 2026년 11월 선거가 있었으니 2027년 1월 이후 인터뷰라면 새 주지사를 확인하세요.":st.ko+" 기준. 2026년 11월 선거에서 "+st.govN+"가 당선돼 2027년 1월에 바뀌어요. 인터뷰가 취임 이후라면 "+st.govN+"로 답하세요.";
+    return o}
+  if(q.n===SQ.cap){
+    if(isDC){o.ae="D.C. is not a state and does not have a capital.";o.ak="D.C.는 주가 아니라서 주도가 없다고 답하면 돼요.";o.note="";return o}
+    o.ae=st.cap;o.ak=st.cap;o.note=st.ko+(isT?" 기준. 미국령은 그 지역의 수도를 말하면 돼요.":" 기준이에요.");return o}
+  return q;
+}
+
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let S={st:{},days:[],daily:null,n:10,auto:false,hideKo:false};
+try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j)S=Object.assign(S,j)}catch(e){}
+let dbDoc=null,saveT=null;
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set({state:JSON.stringify(S),at:Date.now()}).catch(()=>{})},800)}
+
+if(S.state===undefined)S.state=Object.keys(S.st).length?"HI":"";
+S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));
+const $=id=>document.getElementById(id);
+try{localStorage.setItem("civicsVer","100")}catch(e){}
+let mode="daily",queue=[],pos=0,revealed=false,sessionTotal=0;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeDaily(){
+  const t=today();
+  if(S.daily&&S.daily.date===t&&S.daily.n===S.n)return;
+  const miss=Q.filter(q=>S.st[q.n]==="m").map(q=>q.n);
+  const fresh=Q.filter(q=>!S.st[q.n]).map(q=>q.n);
+  const known=shuffle(Q.filter(q=>S.st[q.n]==="k").map(q=>q.n));
+  let ids=shuffle(miss).slice(0,Math.ceil(S.n/2));
+  ids=ids.concat(fresh.slice(0,S.n-ids.length));
+  ids=ids.concat(shuffle(miss.filter(x=>!ids.includes(x))).slice(0,S.n-ids.length));
+  ids=ids.concat(known.slice(0,S.n-ids.length));
+  S.daily={date:t,n:S.n,ids,done:[]};save();
+}
+function start(m){
+  mode=m;["daily","miss","all","shuffle"].forEach(k=>$("m-"+k).setAttribute("aria-pressed",k===m));
+  if(m==="daily"){makeDaily();queue=S.daily.ids.filter(x=>!S.daily.done.includes(x))}
+  else if(m==="miss")queue=shuffle(Q.filter(q=>S.st[q.n]==="m").map(q=>q.n));
+  else if(m==="all"){const last=S.allPos||1;queue=Q.map(q=>q.n).filter(n=>n>=last).concat(Q.map(q=>q.n).filter(n=>n<last))}
+  else queue=shuffle(Q.map(q=>q.n));
+  sessionTotal=queue.length;pos=0;revealed=false;render();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+const NUMW={two:2,three:3,four:4,five:5};
+function need(q){
+  const m=q.qe.match(/\b(?:Name|What are|Describe)\s+(two|three|four|five)\b/i);
+  const a=q.ae.split(" / ");
+  if(m){const n=NUMW[m[1].toLowerCase()];return {n,txt:"아래에서 "+n+"개를 말해야 해요"}}
+  if(a.length>1)return {n:1,txt:"아래 중 1개만 말하면 돼요"};
+  return {n:1,txt:"이 답을 말하면 돼요"};
+}
+function ansHTML(q){
+  const a=q.ae.split(" / "),k=q.ak.split(" / "),nd=need(q),pair=a.length===k.length;
+  const badge=`<p class="need${nd.n>1?" many":""}">${nd.txt}</p>`;
+  if(a.length===1)return badge+`<p class="aen">${esc(q.ae)}</p><p class="ako">${esc(q.ak)}</p>`;
+  const lis=a.map((x,i)=>`<li><span class="aen">${esc(x)}</span>${pair?`<span class="ako">${esc(k[i])}</span>`:""}</li>`).join("");
+  return badge+`<ul class="alist">${lis}</ul>`+(pair?"":`<p class="ako">${esc(q.ak)}</p>`);
+}
+function render(){
+  const c=$("card");
+  if(pos>=queue.length){
+    let title,msg;
+    if(mode==="daily"){title="오늘 공부 끝!";msg="잘했어요. 내일 새 문제와 틀린 문제가 다시 나와요."}
+    else if(mode==="miss"&&sessionTotal===0){title="틀린 문제가 없어요";msg="‘오늘의 문제’나 ‘전체’로 공부해 보세요."}
+    else {title="한 바퀴 끝!";msg="다시 하려면 아래 버튼을 누르세요."}
+    c.innerHTML=`<div class="done"><h2>${title}</h2><p>${msg}</p><button class="btn" id="again">${mode==="daily"?"더 공부하기 (틀린 문제만)":"다시 시작"}</button></div>`;
+    $("again").onclick=()=>start(mode==="daily"?"miss":mode);
+    stats();return;
+  }
+  const q=adj(Q[queue[pos]-1]);
+  const label={daily:"오늘의 문제",miss:"틀린 문제",all:"전체 순서대로",shuffle:"전체 섞어서"}[mode];
+  c.innerHTML=`<div class="meta"><span><span class="qno">${q.n}번</span> · ${label}</span><span>${pos+1} / ${queue.length}</span></div>
+  <div class="bar"><i style="width:${(pos/queue.length*100).toFixed(1)}%"></i></div>
+  <p class="qen">${esc(q.qe)}</p>
+  ${S.hideKo&&!revealed?"":`<p class="qko">${esc(q.qk)}</p>`}
+  <p style="margin:14px 0 0"><button class="speak" id="sayQ">${ICON}질문 듣기</button></p>
+  ${revealed?`<div class="ans"><h3>정답 Answer</h3>${ansHTML(q)}${q.note?`<div class="note">${esc(q.note)}</div>`:""}
+  <p style="margin:12px 0 0"><button class="speak" id="sayA">${ICON}답 듣기</button></p></div>`:""}
+  <div class="acts">${revealed?`<button class="no" id="bNo">몰랐어요</button><button class="ok" id="bOk">알았어요</button>`:`<button class="reveal" id="bRev">답 보기</button>`}</div>`;
+  $("sayQ").onclick=()=>say(q.qe);
+  if(revealed){$("sayA").onclick=()=>say(q.ae.split(" / ").slice(0,2).join(". "));$("bNo").onclick=()=>mark(q,"m");$("bOk").onclick=()=>mark(q,"k")}
+  else $("bRev").onclick=()=>{revealed=true;render()};
+  stats();
+}
+function mark(q,v){
+  S.st[q.n]=v;const t=today();if(!S.days.includes(t))S.days.push(t);
+  if(mode==="daily"&&!S.daily.done.includes(q.n))S.daily.done.push(q.n);
+  if(mode==="all")S.allPos=q.n%100+1;
+  if(v==="m"&&mode!=="daily"&&queue.length-pos>3)queue.splice(pos+4,0,q.n);
+  save();pos++;revealed=false;render();
+  if(S.auto&&pos<queue.length)setTimeout(()=>say(adj(Q[queue[pos]-1]).qe),250);
+}
+function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+function stats(){
+  const v=Object.values(S.st);$("sKnown").textContent=v.filter(x=>x==="k").length;$("sMiss").textContent=v.filter(x=>x==="m").length;
+  $("sStreak").textContent=streak()+"일";
+  const dd=S.daily&&S.daily.date===today()?S.daily:null;$("sToday").textContent=(dd?dd.done.length:0)+"/"+S.n;
+  const cur=pos<queue.length?queue[pos]:0;
+  $("grid").innerHTML=Q.map(q=>`<i class="${S.st[q.n]||""}${q.n===cur?" t":""}" title="${q.n}번"></i>`).join("");
+}
+
+let tts=null;
+function say(text){
+  if(tts){tts.speak(text,{language:"en",rate:.9}).catch(()=>webSay(text));return}
+  webSay(text);
+}
+function webSay(text){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+["daily","miss","all","shuffle"].forEach(k=>$("m-"+k).onclick=()=>start(k));
+$("stateSel").value=S.state||"";$("stateSel").onchange=e=>{S.state=e.target.value;save();render();subT()};
+function subT(){const st=STATES.find(x=>x.c===S.state);$("subT").textContent="매일 조금씩, 모르는 문제는 다시 나와요. "+(st?st.ko+" 기준 답 반영.":"아래에서 사는 주를 고르면 내 주 기준 답이 나와요.")}subT();
+$("dailyN").value=String(S.n);$("dailyN").onchange=e=>{S.n=+e.target.value;S.daily=null;save();if(mode==="daily")start("daily")};
+$("autoSpeak").checked=S.auto;$("autoSpeak").onchange=e=>{S.auto=e.target.checked;save()};
+$("hideKo").checked=S.hideKo;$("hideKo").onchange=e=>{S.hideKo=e.target.checked;save();render()};
+start("daily");
+
+(async()=>{
+  try{tts=await window.claude?.use?.("tts")}catch(e){}
+  try{
+    const db=await window.claude?.use?.("db"),user=await window.claude?.use?.("user");
+    const uid=user&&await user.id();
+    if(db&&uid){
+      dbDoc=db.doc("data/users/"+uid+"/progress");
+      const snap=await dbDoc.get();const d=snap.exists!==false&&snap.data&&snap.data();
+      if(d&&d.state){const remote=JSON.parse(d.state);
+        const rc=Object.keys(remote.st||{}).length,lc=Object.keys(S.st).length;
+        if(rc>=lc){S=Object.assign(S,remote);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+          S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));$("stateSel").value=S.state||"";subT();$("dailyN").value=String(S.n);$("autoSpeak").checked=S.auto;$("hideKo").checked=S.hideKo;start(mode)}
+        else save();
+      } else if(Object.keys(S.st).length)save();
+      $("saveNote").textContent="진도는 계정에 자동 저장돼요. 휴대폰과 컴퓨터 어디서 열어도 이어서 할 수 있어요.";
+    }
+  }catch(e){}
+})();
+}
+</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+  const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||reloaded)return;reloaded=true;location.reload()});
+}
+</script>
+</body>
+</html>
