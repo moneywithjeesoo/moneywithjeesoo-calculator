@@ -68,7 +68,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0
 .done h2{font-size:28px;margin:0 0 8px}
 .done p{color:var(--mute);margin:0 0 18px}
 .opts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
-.opts .stl{flex-basis:100%;white-space:nowrap}.opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.opts .senior.stl{white-space:normal}.senior{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.senior span{font-size:13px;color:var(--mute)}.grid100 i.off{opacity:.25}.opts .stl{flex-basis:100%;white-space:nowrap}.opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .opts select{font:inherit;font-size:16px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .small{font-size:13px;color:var(--mute);margin-top:22px}
 button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -107,6 +107,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
     </div>
     <section class="card" id="card" aria-live="polite"></section>
     <div class="opts">
+      <div class="senior stl"><label><input type="checkbox" id="senior"> <b>65세 이상용: 별표(★) 20문제만 공부</b></label><span>N-400 신청 당시 만 65세 이상이고 영주권자로 20년 이상 산 분은 20문제만 공부하면 되고, 그중 10문제를 받아 6개 맞히면 합격이에요. 한국어 등 원하는 언어로 시험도 볼 수 있어요.</span></div>
       <label class="stl">사는 주 <select id="stateSel"><option value="">선택하세요</option><option value="AL">앨라배마 (Alabama)</option><option value="AK">알래스카 (Alaska)</option><option value="AZ">애리조나 (Arizona)</option><option value="AR">아칸소 (Arkansas)</option><option value="CA">캘리포니아 (California)</option><option value="CO">콜로라도 (Colorado)</option><option value="CT">코네티컷 (Connecticut)</option><option value="DE">델라웨어 (Delaware)</option><option value="FL">플로리다 (Florida)</option><option value="GA">조지아 (Georgia)</option><option value="HI">하와이 (Hawaii)</option><option value="ID">아이다호 (Idaho)</option><option value="IL">일리노이 (Illinois)</option><option value="IN">인디애나 (Indiana)</option><option value="IA">아이오와 (Iowa)</option><option value="KS">캔자스 (Kansas)</option><option value="KY">켄터키 (Kentucky)</option><option value="LA">루이지애나 (Louisiana)</option><option value="ME">메인 (Maine)</option><option value="MD">메릴랜드 (Maryland)</option><option value="MA">매사추세츠 (Massachusetts)</option><option value="MI">미시간 (Michigan)</option><option value="MN">미네소타 (Minnesota)</option><option value="MS">미시시피 (Mississippi)</option><option value="MO">미주리 (Missouri)</option><option value="MT">몬태나 (Montana)</option><option value="NE">네브래스카 (Nebraska)</option><option value="NV">네바다 (Nevada)</option><option value="NH">뉴햄프셔 (New Hampshire)</option><option value="NJ">뉴저지 (New Jersey)</option><option value="NM">뉴멕시코 (New Mexico)</option><option value="NY">뉴욕 (New York)</option><option value="NC">노스캐롤라이나 (North Carolina)</option><option value="ND">노스다코타 (North Dakota)</option><option value="OH">오하이오 (Ohio)</option><option value="OK">오클라호마 (Oklahoma)</option><option value="OR">오리건 (Oregon)</option><option value="PA">펜실베이니아 (Pennsylvania)</option><option value="RI">로드아일랜드 (Rhode Island)</option><option value="SC">사우스캐롤라이나 (South Carolina)</option><option value="SD">사우스다코타 (South Dakota)</option><option value="TN">테네시 (Tennessee)</option><option value="TX">텍사스 (Texas)</option><option value="UT">유타 (Utah)</option><option value="VT">버몬트 (Vermont)</option><option value="VA">버지니아 (Virginia)</option><option value="WA">워싱턴주 (Washington)</option><option value="WV">웨스트버지니아 (West Virginia)</option><option value="WI">위스콘신 (Wisconsin)</option><option value="WY">와이오밍 (Wyoming)</option><option value="DC">워싱턴 D.C. (District of Columbia)</option><option value="PR">푸에르토리코 (Puerto Rico)</option><option value="GU">괌 (Guam)</option><option value="VI">미국령 버진아일랜드 (U.S. Virgin Islands)</option><option value="MP">북마리아나 제도 (Northern Mariana Islands)</option><option value="AS">아메리칸사모아 (American Samoa)</option></select></label>
       <label>하루 문제 수 <select id="dailyN"><option selected>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></label>
       <label><input type="checkbox" id="autoSpeak"> 문제 나오면 영어로 읽어주기</label>
@@ -221,6 +222,8 @@ When do we celebrate Independence Day?|독립기념일은 언제입니까?|July 
 Name two national U.S. holidays.|미국의 국경일 두 개를 말하십시오.|New Year's Day / Martin Luther King, Jr. Day / Presidents' Day / Memorial Day / Independence Day / Labor Day / Columbus Day / Veterans Day / Thanksgiving / Christmas|새해 / 마틴 루터 킹 주니어의 날 / 대통령의 날 / 메모리얼 데이 / 독립기념일 / 노동절 / 콜럼버스의 날 / 재향군인의 날 / 추수감사절 / 크리스마스|쉬운 두 개: Thanksgiving, Christmas.`;
 const Q = RAW.split("\n").map((l,i)=>{const p=l.split("|");return {n:i+1,qe:p[0],qk:p[1],ae:p[2],ak:p[3],note:p[4]||""}});
 
+const STAR=new Set([6, 11, 13, 17, 20, 27, 28, 44, 45, 49, 54, 56, 70, 75, 78, 85, 94, 95, 97, 99]);
+const P=()=>S.senior?Q.filter(q=>STAR.has(q.n)):Q;
 const LS="civics100.v1";
 const STATES=[["AL", "Alabama", "앨라배마", "Montgomery", "Kay Ivey", "Tommy Tuberville", "Tommy Tuberville", "Katie Britt", "Tommy Tuberville", "Barry Moore"], ["AK", "Alaska", "알래스카", "Juneau", "Mike Dunleavy", "Jonathan Kreiss-Tomkins", "Lisa Murkowski", "Dan Sullivan", "Dan Sullivan", "Mary Peltola"], ["AZ", "Arizona", "애리조나", "Phoenix", "Katie Hobbs", "Katie Hobbs", "Mark Kelly", "Ruben Gallego", "", ""], ["AR", "Arkansas", "아칸소", "Little Rock", "Sarah Huckabee Sanders", "Sarah Huckabee Sanders", "John Boozman", "Tom Cotton", "Tom Cotton", "Tom Cotton"], ["CA", "California", "캘리포니아", "Sacramento", "Gavin Newsom", "Xavier Becerra", "Alex Padilla", "Adam Schiff", "", ""], ["CO", "Colorado", "콜로라도", "Denver", "Jared Polis", "Phil Weiser", "Michael Bennet", "John Hickenlooper", "John Hickenlooper", "John Hickenlooper"], ["CT", "Connecticut", "코네티컷", "Hartford", "Ned Lamont", "Ned Lamont", "Richard Blumenthal", "Chris Murphy", "", ""], ["DE", "Delaware", "델라웨어", "Dover", "Matt Meyer", "", "Chris Coons", "Lisa Blunt Rochester", "Chris Coons", "Chris Coons"], ["FL", "Florida", "플로리다", "Tallahassee", "Ron DeSantis", "Byron Donalds", "Rick Scott", "Ashley Moody", "Ashley Moody", "Ashley Moody"], ["GA", "Georgia", "조지아", "Atlanta", "Brian Kemp", "Keisha Lance Bottoms", "Jon Ossoff", "Raphael Warnock", "Jon Ossoff", "Jon Ossoff"], ["HI", "Hawaii", "하와이", "Honolulu", "Josh Green", "Josh Green", "Brian Schatz", "Mazie Hirono", "", ""], ["ID", "Idaho", "아이다호", "Boise", "Brad Little", "Brad Little", "Mike Crapo", "Jim Risch", "Jim Risch", "Jim Risch"], ["IL", "Illinois", "일리노이", "Springfield", "JB Pritzker", "JB Pritzker", "Dick Durbin", "Tammy Duckworth", "Dick Durbin", "Juliana Stratton"], ["IN", "Indiana", "인디애나", "Indianapolis", "Mike Braun", "", "Todd Young", "Jim Banks", "", ""], ["IA", "Iowa", "아이오와", "Des Moines", "Kim Reynolds", "Rob Sand", "Chuck Grassley", "Joni Ernst", "Joni Ernst", "Josh Turek"], ["KS", "Kansas", "캔자스", "Topeka", "Laura Kelly", "Cindy Holscher", "Jerry Moran", "Roger Marshall", "Roger Marshall", "Adam Hamilton"], ["KY", "Kentucky", "켄터키", "Frankfort", "Andy Beshear", "", "Mitch McConnell", "Rand Paul", "Mitch McConnell", "Andy Barr"], ["LA", "Louisiana", "루이지애나", "Baton Rouge", "Jeff Landry", "", "Bill Cassidy", "John Kennedy", "Bill Cassidy", "Julia Letlow"], ["ME", "Maine", "메인", "Augusta", "Janet Mills", "Hannah Pingree", "Susan Collins", "Angus King", "Susan Collins", "Troy Jackson"], ["MD", "Maryland", "메릴랜드", "Annapolis", "Wes Moore", "Wes Moore", "Chris Van Hollen", "Angela Alsobrooks", "", ""], ["MA", "Massachusetts", "매사추세츠", "Boston", "Maura Healey", "Maura Healey", "Elizabeth Warren", "Ed Markey", "Ed Markey", "Ed Markey"], ["MI", "Michigan", "미시간", "Lansing", "Gretchen Whitmer", "Jocelyn Benson", "Gary Peters", "Elissa Slotkin", "Gary Peters", "Abdul El-Sayed"], ["MN", "Minnesota", "미네소타", "Saint Paul", "Tim Walz", "Amy Klobuchar", "Amy Klobuchar", "Tina Smith", "Tina Smith", "Peggy Flanagan"], ["MS", "Mississippi", "미시시피", "Jackson", "Tate Reeves", "", "Roger Wicker", "Cindy Hyde-Smith", "Cindy Hyde-Smith", "Scott Colom"], ["MO", "Missouri", "미주리", "Jefferson City", "Mike Kehoe", "", "Josh Hawley", "Eric Schmitt", "", ""], ["MT", "Montana", "몬태나", "Helena", "Greg Gianforte", "", "Steve Daines", "Tim Sheehy", "Steve Daines", "Kurt Alme"], ["NE", "Nebraska", "네브래스카", "Lincoln", "Jim Pillen", "Jim Pillen", "Deb Fischer", "Pete Ricketts", "Pete Ricketts", "Pete Ricketts"], ["NV", "Nevada", "네바다", "Carson City", "Joe Lombardo", "Aaron Ford", "Catherine Cortez Masto", "Jacky Rosen", "", ""], ["NH", "New Hampshire", "뉴햄프셔", "Concord", "Kelly Ayotte", "Kelly Ayotte", "Jeanne Shaheen", "Maggie Hassan", "Jeanne Shaheen", "Chris Pappas"], ["NJ", "New Jersey", "뉴저지", "Trenton", "Mikie Sherrill", "", "Cory Booker", "Andy Kim", "Cory Booker", "Cory Booker"], ["NM", "New Mexico", "뉴멕시코", "Santa Fe", "Michelle Lujan Grisham", "Deb Haaland", "Martin Heinrich", "Ben Ray Luján", "Ben Ray Luján", "Ben Ray Luján"], ["NY", "New York", "뉴욕", "Albany", "Kathy Hochul", "Kathy Hochul", "Chuck Schumer", "Kirsten Gillibrand", "", ""], ["NC", "North Carolina", "노스캐롤라이나", "Raleigh", "Josh Stein", "", "Thom Tillis", "Ted Budd", "Thom Tillis", "Roy Cooper"], ["ND", "North Dakota", "노스다코타", "Bismarck", "Kelly Armstrong", "", "John Hoeven", "Kevin Cramer", "", ""], ["OH", "Ohio", "오하이오", "Columbus", "Mike DeWine", "Amy Acton", "Bernie Moreno", "Jon Husted", "Jon Husted", "Sherrod Brown"], ["OK", "Oklahoma", "오클라호마", "Oklahoma City", "Kevin Stitt", "Mike Mazzei", "James Lankford", "Alan Armstrong", "Alan Armstrong", "Kevin Hern"], ["OR", "Oregon", "오리건", "Salem", "Tina Kotek", "Tina Kotek", "Ron Wyden", "Jeff Merkley", "Jeff Merkley", "Jeff Merkley"], ["PA", "Pennsylvania", "펜실베이니아", "Harrisburg", "Josh Shapiro", "Josh Shapiro", "John Fetterman", "Dave McCormick", "", ""], ["RI", "Rhode Island", "로드아일랜드", "Providence", "Dan McKee", "Helena Foulkes", "Jack Reed", "Sheldon Whitehouse", "Jack Reed", "Jack Reed"], ["SC", "South Carolina", "사우스캐롤라이나", "Columbia", "Henry McMaster", "Alan Wilson", "Tim Scott", "Darline Graham", "Darline Graham", "Annie Andrews"], ["SD", "South Dakota", "사우스다코타", "Pierre", "Larry Rhoden", "Larry Rhoden", "John Thune", "Mike Rounds", "Mike Rounds", "Mike Rounds"], ["TN", "Tennessee", "테네시", "Nashville", "Bill Lee", "Marsha Blackburn", "Marsha Blackburn", "Bill Hagerty", "Bill Hagerty", "Bill Hagerty"], ["TX", "Texas", "텍사스", "Austin", "Greg Abbott", "Gina Hinojosa", "John Cornyn", "Ted Cruz", "John Cornyn", "James Talarico"], ["UT", "Utah", "유타", "Salt Lake City", "Spencer Cox", "", "Mike Lee", "John Curtis", "", ""], ["VT", "Vermont", "버몬트", "Montpelier", "Phil Scott", "Phil Scott", "Bernie Sanders", "Peter Welch", "", ""], ["VA", "Virginia", "버지니아", "Richmond", "Abigail Spanberger", "", "Mark Warner", "Tim Kaine", "Mark Warner", "Mark Warner"], ["WA", "Washington", "워싱턴주", "Olympia", "Bob Ferguson", "", "Patty Murray", "Maria Cantwell", "", ""], ["WV", "West Virginia", "웨스트버지니아", "Charleston", "Patrick Morrisey", "", "Shelley Moore Capito", "Jim Justice", "Shelley Moore Capito", "Shelley Moore Capito"], ["WI", "Wisconsin", "위스콘신", "Madison", "Tony Evers", "David Crowley", "Ron Johnson", "Tammy Baldwin", "", ""], ["WY", "Wyoming", "와이오밍", "Cheyenne", "Mark Gordon", "Eric Barlow", "John Barrasso", "Cynthia Lummis", "Cynthia Lummis", "Harriet Hageman"], ["DC", "District of Columbia", "워싱턴 D.C.", "-", "-", "", "", "", "", ""], ["PR", "Puerto Rico", "푸에르토리코", "San Juan", "Jenniffer González-Colón", "", "", "", "", ""], ["GU", "Guam", "괌", "Hagåtña", "Lou Leon Guerrero", "?", "", "", "", ""], ["VI", "U.S. Virgin Islands", "미국령 버진아일랜드", "Charlotte Amalie", "Albert Bryan Jr.", "?", "", "", "", ""], ["MP", "Northern Mariana Islands", "북마리아나 제도", "Saipan", "David M. Apatang", "?", "", "", "", ""], ["AS", "American Samoa", "아메리칸사모아", "Pago Pago", "Pula Nikolao Pula", "", "", "", "", ""]].map(r=>({c:r[0],en:r[1],ko:r[2],cap:r[3],gov:r[4],govN:r[5],s1:r[6],s2:r[7],up:r[8],win:r[9]}));
 const TERR=["PR","GU","VI","MP","AS"];
@@ -272,22 +275,22 @@ let mode="daily",queue=[],pos=0,revealed=false,sessionTotal=0;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeDaily(){
   const t=today();
-  if(S.daily&&S.daily.date===t&&S.daily.n===S.n)return;
-  const miss=Q.filter(q=>S.st[q.n]==="m").map(q=>q.n);
-  const fresh=Q.filter(q=>!S.st[q.n]).map(q=>q.n);
-  const known=shuffle(Q.filter(q=>S.st[q.n]==="k").map(q=>q.n));
+  if(S.daily&&S.daily.date===t&&S.daily.n===S.n&&!!S.daily.sr===!!S.senior)return;
+  const miss=P().filter(q=>S.st[q.n]==="m").map(q=>q.n);
+  const fresh=P().filter(q=>!S.st[q.n]).map(q=>q.n);
+  const known=shuffle(P().filter(q=>S.st[q.n]==="k").map(q=>q.n));
   let ids=shuffle(miss).slice(0,Math.ceil(S.n/2));
   ids=ids.concat(fresh.slice(0,S.n-ids.length));
   ids=ids.concat(shuffle(miss.filter(x=>!ids.includes(x))).slice(0,S.n-ids.length));
   ids=ids.concat(known.slice(0,S.n-ids.length));
-  S.daily={date:t,n:S.n,ids,done:[]};save();
+  S.daily={date:t,n:S.n,sr:!!S.senior,ids,done:[]};save();
 }
 function start(m){
   mode=m;["daily","miss","all","shuffle"].forEach(k=>$("m-"+k).setAttribute("aria-pressed",k===m));
   if(m==="daily"){makeDaily();queue=S.daily.ids.filter(x=>!S.daily.done.includes(x))}
-  else if(m==="miss")queue=shuffle(Q.filter(q=>S.st[q.n]==="m").map(q=>q.n));
-  else if(m==="all"){const last=S.allPos||1;queue=Q.map(q=>q.n).filter(n=>n>=last).concat(Q.map(q=>q.n).filter(n=>n<last))}
-  else queue=shuffle(Q.map(q=>q.n));
+  else if(m==="miss")queue=shuffle(P().filter(q=>S.st[q.n]==="m").map(q=>q.n));
+  else if(m==="all"){const last=S.allPos||1;queue=P().map(q=>q.n).filter(n=>n>=last).concat(P().map(q=>q.n).filter(n=>n<last))}
+  else queue=shuffle(P().map(q=>q.n));
   sessionTotal=queue.length;pos=0;revealed=false;render();
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -321,7 +324,7 @@ function render(){
   }
   const q=adj(Q[queue[pos]-1]);
   const label={daily:"오늘의 문제",miss:"틀린 문제",all:"전체 순서대로",shuffle:"전체 섞어서"}[mode];
-  c.innerHTML=`<div class="meta"><span><span class="qno">${q.n}번</span> · ${label}</span><span>${pos+1} / ${queue.length}</span></div>
+  c.innerHTML=`<div class="meta"><span><span class="qno">${q.n}번${STAR.has(q.n)?" ★":""}</span> · ${label}</span><span>${pos+1} / ${queue.length}</span></div>
   <div class="bar"><i style="width:${(pos/queue.length*100).toFixed(1)}%"></i></div>
   <p class="qen">${esc(q.qe)}</p>
   ${S.hideKo&&!revealed?"":`<p class="qko">${esc(q.qk)}</p>`}
@@ -345,11 +348,11 @@ function mark(q,v){
 function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
   for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
 function stats(){
-  const v=Object.values(S.st);$("sKnown").textContent=v.filter(x=>x==="k").length;$("sMiss").textContent=v.filter(x=>x==="m").length;
+  const v=P().map(q=>S.st[q.n]).filter(Boolean);$("sKnown").textContent=v.filter(x=>x==="k").length;$("sMiss").textContent=v.filter(x=>x==="m").length;
   $("sStreak").textContent=streak()+"일";
-  const dd=S.daily&&S.daily.date===today()?S.daily:null;$("sToday").textContent=(dd?dd.done.length:0)+"/"+S.n;
+  const dd=S.daily&&S.daily.date===today()?S.daily:null;$("sToday").textContent=(dd?dd.done.length:0)+"/"+(dd?dd.ids.length:S.n);
   const cur=pos<queue.length?queue[pos]:0;
-  $("grid").innerHTML=Q.map(q=>`<i class="${S.st[q.n]||""}${q.n===cur?" t":""}" title="${q.n}번"></i>`).join("");
+  $("grid").innerHTML=Q.map(q=>`<i class="${S.st[q.n]||""}${q.n===cur?" t":""}${S.senior&&!STAR.has(q.n)?" off":""}${STAR.has(q.n)?" s":""}" title="${q.n}번${STAR.has(q.n)?" ★":""}"></i>`).join("");
 }
 
 let tts=null;
@@ -364,6 +367,7 @@ $("stateSel").value=S.state||"";$("stateSel").onchange=e=>{S.state=e.target.valu
 function subT(){const st=STATES.find(x=>x.c===S.state);$("subT").textContent="매일 조금씩, 모르는 문제는 다시 나와요. "+(st?st.ko+" 기준 답 반영.":"아래에서 사는 주를 고르면 내 주 기준 답이 나와요.")}subT();
 $("dailyN").value=String(S.n);$("dailyN").onchange=e=>{S.n=+e.target.value;S.daily=null;save();if(mode==="daily")start("daily")};
 $("autoSpeak").checked=S.auto;$("autoSpeak").onchange=e=>{S.auto=e.target.checked;save()};
+$("senior").checked=!!S.senior;$("senior").onchange=e=>{S.senior=e.target.checked;save();start(mode==="all"?"all":mode)};
 $("hideKo").checked=S.hideKo;$("hideKo").onchange=e=>{S.hideKo=e.target.checked;save();render()};
 start("daily");
 
