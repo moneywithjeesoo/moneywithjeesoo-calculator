@@ -107,7 +107,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
     <section class="card" id="card" aria-live="polite"></section>
     <div class="opts">
       <label class="stl">사는 주 <select id="stateSel"><option value="">선택하세요</option><option value="AL">앨라배마 (Alabama)</option><option value="AK">알래스카 (Alaska)</option><option value="AZ">애리조나 (Arizona)</option><option value="AR">아칸소 (Arkansas)</option><option value="CA">캘리포니아 (California)</option><option value="CO">콜로라도 (Colorado)</option><option value="CT">코네티컷 (Connecticut)</option><option value="DE">델라웨어 (Delaware)</option><option value="FL">플로리다 (Florida)</option><option value="GA">조지아 (Georgia)</option><option value="HI">하와이 (Hawaii)</option><option value="ID">아이다호 (Idaho)</option><option value="IL">일리노이 (Illinois)</option><option value="IN">인디애나 (Indiana)</option><option value="IA">아이오와 (Iowa)</option><option value="KS">캔자스 (Kansas)</option><option value="KY">켄터키 (Kentucky)</option><option value="LA">루이지애나 (Louisiana)</option><option value="ME">메인 (Maine)</option><option value="MD">메릴랜드 (Maryland)</option><option value="MA">매사추세츠 (Massachusetts)</option><option value="MI">미시간 (Michigan)</option><option value="MN">미네소타 (Minnesota)</option><option value="MS">미시시피 (Mississippi)</option><option value="MO">미주리 (Missouri)</option><option value="MT">몬태나 (Montana)</option><option value="NE">네브래스카 (Nebraska)</option><option value="NV">네바다 (Nevada)</option><option value="NH">뉴햄프셔 (New Hampshire)</option><option value="NJ">뉴저지 (New Jersey)</option><option value="NM">뉴멕시코 (New Mexico)</option><option value="NY">뉴욕 (New York)</option><option value="NC">노스캐롤라이나 (North Carolina)</option><option value="ND">노스다코타 (North Dakota)</option><option value="OH">오하이오 (Ohio)</option><option value="OK">오클라호마 (Oklahoma)</option><option value="OR">오리건 (Oregon)</option><option value="PA">펜실베이니아 (Pennsylvania)</option><option value="RI">로드아일랜드 (Rhode Island)</option><option value="SC">사우스캐롤라이나 (South Carolina)</option><option value="SD">사우스다코타 (South Dakota)</option><option value="TN">테네시 (Tennessee)</option><option value="TX">텍사스 (Texas)</option><option value="UT">유타 (Utah)</option><option value="VT">버몬트 (Vermont)</option><option value="VA">버지니아 (Virginia)</option><option value="WA">워싱턴주 (Washington)</option><option value="WV">웨스트버지니아 (West Virginia)</option><option value="WI">위스콘신 (Wisconsin)</option><option value="WY">와이오밍 (Wyoming)</option><option value="DC">워싱턴 D.C. (District of Columbia)</option><option value="PR">푸에르토리코 (Puerto Rico)</option><option value="GU">괌 (Guam)</option><option value="VI">미국령 버진아일랜드 (U.S. Virgin Islands)</option><option value="MP">북마리아나 제도 (Northern Mariana Islands)</option><option value="AS">아메리칸사모아 (American Samoa)</option></select></label>
-      <label>하루 문제 수 <select id="dailyN"><option selected>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></label>
+      <label>하루 문제 수 <select id="dailyN"><option selected>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option><option>128</option></select></label>
       <label><input type="checkbox" id="autoSpeak"> 문제 나오면 영어로 읽어주기</label>
       <label><input type="checkbox" id="hideKo"> 한국어 질문 숨기기 (듣기 연습)</label>
     </div>
@@ -291,7 +291,7 @@ function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set({state:JSON.stringify(S),at:Date.now()}).catch(()=>{})},800)}
 
 if(S.state===undefined)S.state=Object.keys(S.st).length?"HI":"";
-S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));
+if(+S.n!==128)S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));
 const $=id=>document.getElementById(id);
 try{localStorage.setItem("civicsVer","128")}catch(e){}
 let mode="daily",queue=[],pos=0,revealed=false,sessionTotal=0;
@@ -405,7 +405,7 @@ start("daily");
       if(d&&d.state){const remote=JSON.parse(d.state);
         const rc=Object.keys(remote.st||{}).length,lc=Object.keys(S.st).length;
         if(rc>=lc){S=Object.assign(S,remote);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
-          S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));$("stateSel").value=S.state||"";subT();$("dailyN").value=String(S.n);$("autoSpeak").checked=S.auto;$("hideKo").checked=S.hideKo;start(mode)}
+          if(+S.n!==128)S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));$("stateSel").value=S.state||"";subT();$("dailyN").value=String(S.n);$("autoSpeak").checked=S.auto;$("hideKo").checked=S.hideKo;start(mode)}
         else save();
       } else if(Object.keys(S.st).length)save();
       $("saveNote").textContent="진도는 계정에 자동 저장돼요. 휴대폰과 컴퓨터 어디서 열어도 이어서 할 수 있어요.";
