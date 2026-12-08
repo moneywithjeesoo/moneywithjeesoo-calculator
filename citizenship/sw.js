@@ -1,5 +1,5 @@
 // 앱을 고칠 때 VERSION 숫자를 올리면 설치된 앱도 새 버전으로 바뀝니다.
-const VERSION = "v10";
+const VERSION = "v11";
 const CACHE = "civics-" + VERSION;
 const SHELL = ["./", "128/", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "logo-seal.png"];
 
