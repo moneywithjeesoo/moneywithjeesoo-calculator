@@ -64,6 +64,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0
 .acts .no,.acts .ok{border-radius:14px;min-height:54px;font-weight:700;font-size:16px;border:2px solid}
 .acts .no{color:var(--no);border-color:var(--no);background:transparent}
 .acts .ok{color:var(--ok);border-color:var(--ok);background:transparent}
+.navr{display:flex;justify-content:space-between;gap:10px;margin-top:12px}.navr button{font:inherit;font-size:15px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}.navr button:disabled{opacity:.35;cursor:default}
 .done{text-align:center;padding:24px 8px}
 .done h2{font-size:28px;margin:0 0 8px}
 .done p{color:var(--mute);margin:0 0 18px}
@@ -348,7 +349,8 @@ function render(){
     if(mode==="daily"){title="오늘 공부 끝!";msg="잘했어요. 내일 새 문제와 틀린 문제가 다시 나와요."}
     else if(mode==="miss"&&sessionTotal===0){title="틀린 문제가 없어요";msg="‘오늘의 문제’나 ‘전체’로 공부해 보세요."}
     else {title="한 바퀴 끝!";msg="다시 하려면 아래 버튼을 누르세요."}
-    c.innerHTML=`<div class="done"><h2>${title}</h2><p>${msg}</p><button class="btn" id="again">${mode==="daily"?"더 공부하기 (틀린 문제만)":"다시 시작"}</button></div>`;
+    c.innerHTML=`<div class="done"><h2>${title}</h2><p>${msg}</p><button class="btn" id="again">${mode==="daily"?"더 공부하기 (틀린 문제만)":"다시 시작"}</button>${queue.length?`<div class="navr" style="justify-content:center"><button id="bPrev">‹ 이전 문제</button></div>`:""}</div>`;
+    if(queue.length)$("bPrev").onclick=()=>go(-1);
     $("again").onclick=()=>start(mode==="daily"?"miss":mode);
     stats();return;
   }
@@ -361,12 +363,20 @@ function render(){
   <p style="margin:14px 0 0"><button class="speak" id="sayQ">${ICON}질문 듣기</button></p>
   ${revealed?`<div class="ans"><h3>정답 Answer</h3>${ansHTML(q)}${q.note?`<div class="note">${esc(q.note)}</div>`:""}
   <p style="margin:12px 0 0"><button class="speak" id="sayA">${ICON}답 듣기</button></p></div>`:""}
-  <div class="acts">${revealed?`<button class="no" id="bNo">몰랐어요</button><button class="ok" id="bOk">알았어요</button>`:`<button class="reveal" id="bRev">답 보기</button>`}</div>`;
+  <div class="acts">${revealed?`<button class="no" id="bNo">몰랐어요</button><button class="ok" id="bOk">알았어요</button>`:`<button class="reveal" id="bRev">답 보기</button>`}</div>
+  <div class="navr"><button id="bPrev"${pos===0?" disabled":""}>‹ 이전</button><button id="bNext">다음 ›</button></div>`;
+  $("bPrev").onclick=()=>go(-1);$("bNext").onclick=()=>go(1);
   $("sayQ").onclick=()=>say(q.qe);
   if(revealed){$("sayA").onclick=()=>say(q.ae.split(" / ").map(a=>a.replace(/[()]/g,"").replace(/\s+/g," ").trim()).join(". "));$("bNo").onclick=()=>mark(q,"m");$("bOk").onclick=()=>mark(q,"k")}
   else $("bRev").onclick=()=>{revealed=true;render()};
   stats();
 }
+function go(d){
+  const np=Math.max(0,Math.min(queue.length,pos+d));if(np===pos)return;
+  pos=np;revealed=false;render();
+  if(S.auto&&pos<queue.length)setTimeout(()=>say(adj(Q[queue[pos]-1]).qe),250);
+}
+document.addEventListener("keydown",e=>{if(e.target.closest("input,select,textarea"))return;if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});
 function mark(q,v){
   S.st[q.n]=v;const t=today();if(!S.days.includes(t))S.days.push(t);
   if(mode==="daily"&&!S.daily.done.includes(q.n))S.daily.done.push(q.n);
