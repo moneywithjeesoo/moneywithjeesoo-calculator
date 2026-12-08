@@ -363,7 +363,7 @@ function render(){
   <p style="margin:12px 0 0"><button class="speak" id="sayA">${ICON}답 듣기</button></p></div>`:""}
   <div class="acts">${revealed?`<button class="no" id="bNo">몰랐어요</button><button class="ok" id="bOk">알았어요</button>`:`<button class="reveal" id="bRev">답 보기</button>`}</div>`;
   $("sayQ").onclick=()=>say(q.qe);
-  if(revealed){$("sayA").onclick=()=>say(q.ae.split(" / ").slice(0,2).join(". "));$("bNo").onclick=()=>mark(q,"m");$("bOk").onclick=()=>mark(q,"k")}
+  if(revealed){$("sayA").onclick=()=>say(q.ae.split(" / ").map(a=>a.replace(/[()]/g,"").replace(/\s+/g," ").trim()).join(". "));$("bNo").onclick=()=>mark(q,"m");$("bOk").onclick=()=>mark(q,"k")}
   else $("bRev").onclick=()=>{revealed=true;render()};
   stats();
 }
