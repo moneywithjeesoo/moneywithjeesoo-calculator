@@ -1,7 +1,7 @@
 // 앱을 고칠 때 VERSION 숫자를 올리면 설치된 앱도 새 버전으로 바뀝니다.
-const VERSION = "v7";
+const VERSION = "v8";
 const CACHE = "civics-" + VERSION;
-const SHELL = ["./", "128/", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const SHELL = ["./", "128/", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "logo-seal.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
