@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f3a8a">
+<meta name="theme-color" content="#073f35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,30 +15,31 @@
 <title>시민권 100문항 카드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study, calm and encouraging
+/* BRAND Money With JeeSoo: forest green #073f35, cream #fbf7ee, gold #cda45a, wax-seal logo, Lora for English
+   VOICE everyday study, calm and encouraging
    IDEA the naturalization interview study card: passport-blue cover, white index card, officer's red/green marks
    PICTURE a 10x10 grid of all 100 questions filling in as they are learned, plus the big card itself
    COLOUR passport blue ground band, white card, green for known, red for missed
-   TYPE Source Serif 4 for English questions, Noto Sans KR for everything else
+   TYPE Lora for English questions, Noto Sans KR for everything else
    LAYOUT laptop: band with title + 100-grid side by side, card below; phone: title, grid, then card */
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0e1220);--band:light-dark(#1f3a8a,#18265a);--bandink:#fff;--card:light-dark(#fff,#182036);--ink:light-dark(#141824,#eef0f6);--mute:light-dark(#5a6276,#a6aec2);--line:light-dark(#dfe3ec,#2b3550);--ok:light-dark(#178a4c,#3fc27f);--no:light-dark(#d23a2f,#ff6b5e);--blue:light-dark(#1f3a8a,#8fb0ff);--empty:rgba(255,255,255,.16)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0b1a16);--band:light-dark(#073f35,#0a2c25);--bandink:#fff;--card:light-dark(#fff,#13261f);--ink:light-dark(#10221e,#eef2ec);--mute:light-dark(#66756f,#a9b8b1);--line:light-dark(#eadfca,#2a3f37);--ok:light-dark(#0d5a49,#5fc59a);--no:light-dark(#c2416b,#ff8fb0);--blue:light-dark(#073f35,#d9b872);--gold:#cda45a;--empty:rgba(255,255,255,.14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px;border-bottom:4px solid var(--gold);box-shadow:inset 0 -9px 0 -5px rgba(205,164,90,.35)}
 .wrap{max-width:1040px;margin:0 auto}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
-.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.ver a{color:#fff;font-weight:700;text-underline-offset:3px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 18px}.small a{color:var(--ok)}.brand img{width:52px;height:52px;flex:none;border-radius:50%;background:#fbf7ee;padding:3px;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.25)}.brand b{display:block;font-family:Lora,Georgia,serif;font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700}.brand a{color:#fff;font-weight:700;font-size:15px;text-decoration:none}.brand a:hover{text-decoration:underline}.ver a,.stat b{color:#f3dfae}.stat b{font-family:Lora,Georgia,serif}.foot{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px}.foot img{width:44px;height:44px;display:block;margin:0 auto 8px}.foot .slogan{font-family:Lora,Georgia,serif;color:light-dark(#8a6a2c,#d9b872);font-weight:600;font-size:15px;margin:0 0 4px}.foot a{color:var(--ok);font-weight:700}
+.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.ver a{font-weight:700;text-underline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
 .stat span{font-size:13px;opacity:.8}
 .grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(300px,100%)}
 .grid100 i{aspect-ratio:1;border-radius:3px;background:var(--empty);display:block}
-.grid100 i.k{background:#4ade80}.grid100 i.m{background:#ff7a6e}.grid100 i.t{outline:2px solid #fff;outline-offset:-2px}
+.grid100 i.k{background:var(--gold)}.grid100 i.m{background:#e95f89}.grid100 i.t{outline:2px solid #fff;outline-offset:-2px}
 .legend{display:flex;gap:14px;font-size:13px;margin-top:8px;opacity:.9;flex-wrap:wrap}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
@@ -50,13 +51,13 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
 .bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
 .qno{font-weight:700;color:var(--blue)}
-.qen{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,3.6vw,30px);line-height:1.3;font-weight:600;margin:0 0 10px}
+.qen{font-family:Lora,Georgia,serif;font-size:clamp(22px,3.6vw,30px);line-height:1.3;font-weight:600;margin:0 0 10px}
 .qko{color:var(--mute);font-size:16px;margin:0}
 .speak{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:999px;padding:6px 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
 .speak svg{width:18px;height:18px}
 .ans{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
 .ans h3{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 6px}
-.aen{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.4;margin:0 0 12px;font-weight:600}
+.aen{font-family:Lora,Georgia,serif;font-size:20px;line-height:1.4;margin:0 0 12px;font-weight:600}
 .ako{margin:0;font-size:16px}.need{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.need.many{background:color-mix(in srgb,var(--no) 14%,transparent);color:var(--no)}.alist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.alist li{position:relative;padding-left:20px}.alist li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--blue)}.alist .aen{display:block;font-size:18px;margin:0}.alist .ako{display:block;font-size:15px;color:var(--mute)}
 .note{margin-top:14px;background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
@@ -78,6 +79,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
 </head>
 <body>
 <header class="top pad">
+  <div class="wrap brand"><img src="logo-seal.png" alt="Money With JeeSoo 로고" width="52" height="52"><div><b>MONEY WITH JEESOO</b><a href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener">@moneywithjeesoo</a></div></div>
   <div class="wrap head">
     <div>
       <h1>시민권 인터뷰 100문항</h1>
@@ -92,7 +94,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
     </div>
     <div>
       <div class="grid100" id="grid" aria-label="100문항 진도"></div>
-      <div class="legend"><span style="--c:#4ade80">알아요</span><span style="--c:#ff7a6e">다시 보기</span><span style="--c:rgba(255,255,255,.3)">아직</span></div>
+      <div class="legend"><span style="--c:#cda45a">알아요</span><span style="--c:#e95f89">다시 보기</span><span style="--c:rgba(255,255,255,.3)">아직</span></div>
     </div>
   </div>
 </header>
@@ -115,6 +117,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
     </div>
     <p class="small" id="saveNote">진도는 자동 저장돼요.</p>
     <p class="small">개인이 만든 비공식 공부용 앱이에요. USCIS(미국 이민국)와는 관계가 없어요. 상원의원·하원의원·주지사·주도처럼 사는 주와 시기에 따라 바뀌는 답은 2026년 12월 기준이니, 인터뷰 전에 <a href="https://www.uscis.gov/citizenship/testupdates">uscis.gov/citizenship/testupdates</a>에서 본인 주 기준으로 꼭 확인하세요.</p>
+    <footer class="foot"><img src="logo-seal.png" alt="" width="44" height="44"><p class="slogan">Understand first. Decide second.</p><p>Made by <a href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener">@moneywithjeesoo</a> · © Money With JeeSoo</p></footer>
   </div>
 </main>
 
