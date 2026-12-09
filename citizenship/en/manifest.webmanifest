@@ -1,0 +1,17 @@
+{
+  "name": "U.S. Citizenship Test 100 · Money With JeeSoo",
+  "short_name": "Citizenship",
+  "description": "U.S. citizenship civics test flashcards in English · Money With JeeSoo (@moneywithjeesoo)",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#073f35",
+  "theme_color": "#073f35",
+  "icons": [
+    {"src": "../icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "../icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "../icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
