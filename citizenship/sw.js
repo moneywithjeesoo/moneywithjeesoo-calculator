@@ -1,7 +1,7 @@
 // 앱을 고칠 때 VERSION 숫자를 올리면 설치된 앱도 새 버전으로 바뀝니다.
-const VERSION = "v11";
+const VERSION = "v12";
 const CACHE = "civics-" + VERSION;
-const SHELL = ["./", "128/", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "logo-seal.png"];
+const SHELL = ["./", "128/", "en/", "en/128/", "manifest.webmanifest", "en/manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "logo-seal.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate") {
     const key = new URL(url.pathname.replace(/index\.html$/, ""), url.origin).href;
     e.respondWith(fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(key, copy)); } return r; })
-      .catch(() => caches.match(key).then(r => r || caches.match(url.pathname.includes("/128/") ? "128/" : "./"))));
+      .catch(() => caches.match(key).then(r => r || caches.match((url.pathname.includes("/en/") ? "en/" : "") + (url.pathname.includes("/128/") ? "128/" : "") || "./"))));
     return;
   }
   // 글꼴과 아이콘 등: 저장된 것 먼저, 뒤에서 새로 받아 둠

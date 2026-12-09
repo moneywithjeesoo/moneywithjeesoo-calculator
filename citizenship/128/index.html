@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-
 .top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px;border-bottom:4px solid var(--gold);box-shadow:inset 0 -9px 0 -5px rgba(205,164,90,.35)}
 .wrap{max-width:1040px;margin:0 auto}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 18px}.small a{color:var(--ok)}.brand img{width:52px;height:52px;flex:none;border-radius:50%;background:#fbf7ee;padding:3px;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.25)}.brand b{display:block;font-family:Lora,Georgia,serif;font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700}.brand a{color:#fff;font-weight:700;font-size:15px;text-decoration:none}.brand a:hover{text-decoration:underline}.ver a,.stat b{color:#f3dfae}.stat b{font-family:Lora,Georgia,serif}.foot{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px}.foot img{width:44px;height:44px;display:block;margin:0 auto 8px}.foot .slogan{font-family:Lora,Georgia,serif;color:light-dark(#8a6a2c,#d9b872);font-weight:600;font-size:15px;margin:0 0 4px}.foot a{color:var(--ok);font-weight:700}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 18px}.small a{color:var(--ok)}.brand img{width:52px;height:52px;flex:none;border-radius:50%;background:#fbf7ee;padding:3px;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.25)}.brand b{display:block;font-family:Lora,Georgia,serif;font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700}.brand a{color:#fff;font-weight:700;font-size:15px;text-decoration:none}.brand a:hover{text-decoration:underline}.brand .lang{margin-left:auto;border:1px solid rgba(205,164,90,.6);border-radius:999px;padding:6px 14px;font-size:14px;color:#f3dfae}.ver a,.stat b{color:#f3dfae}.stat b{font-family:Lora,Georgia,serif}.foot{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px}.foot img{width:44px;height:44px;display:block;margin:0 auto 8px}.foot .slogan{font-family:Lora,Georgia,serif;color:light-dark(#8a6a2c,#d9b872);font-weight:600;font-size:15px;margin:0 0 4px}.foot a{color:var(--ok);font-weight:700}
 .sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.ver a{font-weight:700;text-underline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
@@ -80,7 +80,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
 </head>
 <body>
 <header class="top pad">
-  <div class="wrap brand"><img src="../logo-seal.png" alt="Money With JeeSoo 로고" width="52" height="52"><div><b>MONEY WITH JEESOO</b><a href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener">@moneywithjeesoo</a></div></div>
+  <div class="wrap brand"><img src="../logo-seal.png" alt="Money With JeeSoo 로고" width="52" height="52"><div><b>MONEY WITH JEESOO</b><a href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener">@moneywithjeesoo</a></div><a class="lang" href="../en/128/">English</a></div>
   <div class="wrap head">
     <div>
       <h1>시민권 인터뷰 128문항</h1>
@@ -295,6 +295,7 @@ function adj(q){
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let S={st:{},days:[],daily:null,n:10,auto:false,hideKo:false};
 try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j)S=Object.assign(S,j)}catch(e){}
+if(/[?&]65(&|=|$)/.test(location.search))S.senior=true;
 let dbDoc=null,saveT=null;
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set({state:JSON.stringify(S),at:Date.now()}).catch(()=>{})},800)}
@@ -329,7 +330,7 @@ function start(m){
   else if(m==="test"){queue=shuffle(P().map(q=>q.n)).slice(0,TN());testRes={}}
   else queue=shuffle(P().map(q=>q.n));
   sessionTotal=queue.length;pos=0;revealed=false;render();
-  if(m==="test"&&queue.length)setTimeout(()=>say(adj(Q[queue[0]-1]).qe),250);
+  if(m==="test"&&queue.length){const f=queue[0];setTimeout(()=>{if(mode==="test"&&pos===0&&queue[0]===f)say(adj(Q[f-1]).qe)},250)}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -382,7 +383,7 @@ function render(){
 function go(d){
   const np=Math.max(0,Math.min(queue.length,pos+d));if(np===pos)return;
   pos=np;revealed=false;render();
-  if((S.auto||mode==="test")&&pos<queue.length)setTimeout(()=>say(adj(Q[queue[pos]-1]).qe),250);
+  if((S.auto||mode==="test")&&pos<queue.length)setTimeout(()=>{if(pos<queue.length)say(adj(Q[queue[pos]-1]).qe)},250);
 }
 document.addEventListener("keydown",e=>{if(e.target.closest("input,select,textarea"))return;if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});
 function mark(q,v){
@@ -392,7 +393,7 @@ function mark(q,v){
   if(mode==="test")testRes[pos]=v;
   if(v==="m"&&mode!=="daily"&&mode!=="test"&&queue.length-pos>3)queue.splice(pos+4,0,q.n);
   save();pos++;revealed=false;render();
-  if((S.auto||mode==="test")&&pos<queue.length)setTimeout(()=>say(adj(Q[queue[pos]-1]).qe),250);
+  if((S.auto||mode==="test")&&pos<queue.length)setTimeout(()=>{if(pos<queue.length)say(adj(Q[queue[pos]-1]).qe)},250);
 }
 function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
   for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}

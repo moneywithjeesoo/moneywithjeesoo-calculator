@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073f35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Citizenship">
+<script>try{if(localStorage.getItem("civicsEnVer")==="128"&&!location.hash)location.replace("128/"+location.search)}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>U.S. Citizenship Test 100 · Money With JeeSoo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* BRAND Money With JeeSoo: forest green #073f35, cream #fbf7ee, gold #cda45a, wax-seal logo, Lora for English
+   VOICE everyday study, calm and encouraging
+   IDEA the naturalization interview study card: passport-blue cover, white index card, officer's red/green marks
+   PICTURE a 10x10 grid of all 100 questions filling in as they are learned, plus the big card itself
+   COLOUR passport blue ground band, white card, green for known, red for missed
+   TYPE Lora for English questions, Noto Sans KR for everything else
+   LAYOUT laptop: band with title + 100-grid side by side, card below; phone: title, grid, then card */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0b1a16);--band:light-dark(#073f35,#0a2c25);--bandink:#fff;--card:light-dark(#fff,#13261f);--ink:light-dark(#10221e,#eef2ec);--mute:light-dark(#66756f,#a9b8b1);--line:light-dark(#eadfca,#2a3f37);--ok:light-dark(#0d5a49,#5fc59a);--no:light-dark(#c2416b,#ff8fb0);--blue:light-dark(#073f35,#d9b872);--gold:#cda45a;--empty:rgba(255,255,255,.14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px;border-bottom:4px solid var(--gold);box-shadow:inset 0 -9px 0 -5px rgba(205,164,90,.35)}
+.wrap{max-width:1040px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 18px}.small a{color:var(--ok)}.brand img{width:52px;height:52px;flex:none;border-radius:50%;background:#fbf7ee;padding:3px;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.25)}.brand b{display:block;font-family:Lora,Georgia,serif;font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700}.brand a{color:#fff;font-weight:700;font-size:15px;text-decoration:none}.brand a:hover{text-decoration:underline}.brand .lang{margin-left:auto;border:1px solid rgba(205,164,90,.6);border-radius:999px;padding:6px 14px;font-size:14px;color:#f3dfae}.ver a,.stat b{color:#f3dfae}.stat b{font-family:Lora,Georgia,serif}.foot{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px}.foot img{width:44px;height:44px;display:block;margin:0 auto 8px}.foot .slogan{font-family:Lora,Georgia,serif;color:light-dark(#8a6a2c,#d9b872);font-weight:600;font-size:15px;margin:0 0 4px}.foot a{color:var(--ok);font-weight:700}
+.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.ver a{font-weight:700;text-underline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.stat span{font-size:13px;opacity:.8}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(300px,100%)}
+.grid100 i{aspect-ratio:1;border-radius:3px;background:var(--empty);display:block}
+.grid100 i.k{background:var(--gold)}.grid100 i.m{background:#e95f89}.grid100 i.t{outline:2px solid #fff;outline-offset:-2px}
+.legend{display:flex;gap:14px;font-size:13px;margin-top:8px;opacity:.9;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.modes button,.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.main{padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qno{font-weight:700;color:var(--blue)}
+.qen{font-family:Lora,Georgia,serif;font-size:clamp(22px,3.6vw,30px);line-height:1.3;font-weight:600;margin:0 0 10px}
+.qko{color:var(--mute);font-size:16px;margin:0}
+.speak{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:999px;padding:6px 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
+.speak svg{width:18px;height:18px}
+.ans{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.ans h3{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 6px}
+.aen{font-family:Lora,Georgia,serif;font-size:20px;line-height:1.4;margin:0 0 12px;font-weight:600}
+.ako{margin:0;font-size:16px}.need{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.need.many{background:color-mix(in srgb,var(--no) 14%,transparent);color:var(--no)}.alist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.alist li{position:relative;padding-left:20px}.alist li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--blue)}.alist .aen{display:block;font-size:18px;margin:0}.alist .ako{display:block;font-size:15px;color:var(--mute)}
+.note{margin-top:14px;background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.acts .reveal{grid-column:1/-1;background:var(--blue);color:var(--bg);border:0;font-weight:700;font-size:17px;border-radius:14px;min-height:54px}
+.acts .no,.acts .ok{border-radius:14px;min-height:54px;font-weight:700;font-size:16px;border:2px solid}
+.acts .no{color:var(--no);border-color:var(--no);background:transparent}
+.acts .ok{color:var(--ok);border-color:var(--ok);background:transparent}
+.navr{display:flex;justify-content:space-between;gap:10px;margin-top:12px}.navr button{font:inherit;font-size:15px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}.navr button:disabled{opacity:.35;cursor:default}
+#m-test{grid-column:1/-1}.voice{text-align:center;padding:18px 0 4px}.voice p{margin:0 0 14px;color:var(--mute);font-size:15px}.voice .speak{font-size:17px;padding:12px 26px;min-height:56px;font-weight:700}.voice .speak svg{width:24px;height:24px}.score{font-family:Lora,Georgia,serif;font-size:44px;font-weight:700;color:var(--blue);margin:4px 0 10px}
+.done{text-align:center;padding:24px 8px}
+.done h2{font-size:28px;margin:0 0 8px}
+.done p{color:var(--mute);margin:0 0 18px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
+.opts .senior.stl{white-space:normal}.senior{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.senior span{font-size:13px;color:var(--mute)}.grid100 i.off{opacity:.25}.opts .stl{flex-basis:100%;white-space:nowrap}.opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.opts select{font:inherit;font-size:16px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.small{font-size:13px;color:var(--mute);margin-top:22px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:640px){.top{padding-bottom:20px}.head{grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.head>div:first-child{grid-column:1/-1}.stats{margin-top:12px}.grid100{width:min(200px,52vw);gap:2px}.legend{font-size:12px;gap:8px}.modes{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top pad">
+  <div class="wrap brand"><img src="../logo-seal.png" alt="Money With JeeSoo logo" width="52" height="52"><div><b>MONEY WITH JEESOO</b><a href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener">@moneywithjeesoo</a></div><a class="lang" href="../">한국어</a></div>
+  <div class="wrap head">
+    <div>
+      <h1>U.S. Citizenship Interview · 100 Questions</h1>
+      <p class="sub ver">This is the test for people who filed Form N-400 <b>before October 20, 2025</b> (answer 6 of 10 correctly to pass). It depends on your filing date, not your interview date. <a id="verLink" href="128/">Filed on or after October 20, 2025? → New 128-question test</a></p>
+      <p class="sub" id="subT">A little every day. Questions you miss come back.</p>
+      <div class="stats">
+        <div class="stat"><b id="sKnown">0</b><span>Learned</span></div>
+        <div class="stat"><b id="sMiss">0</b><span>To review</span></div>
+        <div class="stat"><b id="sStreak">0 days</b><span>Streak</span></div>
+        <div class="stat"><b id="sToday">0/10</b><span>Today</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="grid100" id="grid" aria-label="Progress on 100 questions"></div>
+      <div class="legend"><span style="--c:#cda45a">Known</span><span style="--c:#e95f89">Review</span><span style="--c:rgba(255,255,255,.3)">Not yet</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="pad main">
+  <div class="wrap">
+    <div class="modes" role="group" aria-label="Study mode">
+      <button id="m-daily" aria-pressed="true">Today's questions</button>
+      <button id="m-miss" aria-pressed="false">Missed only</button>
+      <button id="m-all" aria-pressed="false">All 1–100</button>
+      <button id="m-shuffle" aria-pressed="false">All, shuffled</button>
+      <button id="m-test" aria-pressed="false">🎧 Mock interview (voice only)</button>
+    </div>
+    <section class="card" id="card" aria-live="polite"></section>
+    <div class="opts">
+      <div class="senior stl"><label><input type="checkbox" id="senior"> <b>65 and older: study only the 20 starred (★) questions</b></label><span>If you were 65 or older when you filed Form N-400 and have been a permanent resident for 20 years or more, you only need to study 20 questions. You will be asked 10 of them and need 6 correct to pass. You may also take the test in the language of your choice.</span></div>
+      <label class="stl">Your state <select id="stateSel"><option value="">Choose…</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option><option value="DC">District of Columbia</option><option value="PR">Puerto Rico</option><option value="GU">Guam</option><option value="VI">U.S. Virgin Islands</option><option value="MP">Northern Mariana Islands</option><option value="AS">American Samoa</option></select></label>
+      <label>Questions per day <select id="dailyN"><option selected>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></label>
+      <label><input type="checkbox" id="autoSpeak"> Read each question aloud automatically</label>
+      <input type="checkbox" id="hideKo" hidden>
+    </div>
+    <p class="small" id="saveNote">Your progress is saved automatically on this device.</p>
+    <p class="small">An unofficial study app made by an individual. Not affiliated with USCIS (U.S. Citizenship and Immigration Services). Answers that depend on where you live and when, such as your senators, representative, governor and state capital, are current as of December 2026. Always check <a href="https://www.uscis.gov/citizenship/testupdates">uscis.gov/citizenship/testupdates</a> for your state before your interview.</p>
+    <footer class="foot"><img src="../logo-seal.png" alt="" width="44" height="44"><p class="slogan">Understand first. Decide second.</p><p>Made by <a href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener">@moneywithjeesoo</a> · © Money With JeeSoo</p></footer>
+  </div>
+</main>
+
+<script>
+{
+const RAW = `What is the supreme law of the land?||the Constitution||
+What does the Constitution do?||sets up the government / defines the government / protects basic rights of Americans||
+The idea of self-government is in the first three words of the Constitution. What are these words?||We the People||
+What is an amendment?||a change (to the Constitution) / an addition (to the Constitution)||
+What do we call the first ten amendments to the Constitution?||the Bill of Rights||
+What is one right or freedom from the First Amendment?||speech / religion / assembly / press / petition the government||
+How many amendments does the Constitution have?||twenty-seven (27)||
+What did the Declaration of Independence do?||announced our independence (from Great Britain) / declared our independence (from Great Britain) / said that the United States is free (from Great Britain)||
+What are two rights in the Declaration of Independence?||life / liberty / pursuit of happiness||
+What is freedom of religion?||You can practice any religion, or not practice a religion.||
+What is the economic system in the United States?||capitalist economy / market economy||
+What is the "rule of law"?||Everyone must follow the law. / Leaders must obey the law. / Government must obey the law. / No one is above the law.||
+Name one branch or part of the government.||Congress / legislative / President / executive / the courts / judicial||
+What stops one branch of government from becoming too powerful?||checks and balances / separation of powers||
+Who is in charge of the executive branch?||the President||
+Who makes federal laws?||Congress / Senate and House (of Representatives) / (U.S. or national) legislature||
+What are the two parts of the U.S. Congress?||the Senate and House (of Representatives)||
+How many U.S. Senators are there?||one hundred (100)||
+We elect a U.S. Senator for how many years?||six (6)||
+Who is one of your state's U.S. Senators now?||Brian Schatz / Mazie Hirono||Hawaii answer. You only need to name one.
+The House of Representatives has how many voting members?||four hundred thirty-five (435)||
+We elect a U.S. Representative for how many years?||two (2)||
+Name your U.S. Representative.||Ed Case (1st district) / Jill Tokuda (2nd district)||Learn the one for your own district. Urban Honolulu (District 1) is Ed Case; the rest of Oahu and the neighbor islands (District 2) is Jill Tokuda. Both were re-elected in November 2026.
+Who does a U.S. Senator represent?||all people of the state||
+Why do some states have more Representatives than other states?||(because of) the state's population / (because) they have more people / (because) some states have more people||
+We elect a President for how many years?||four (4)||
+In what month do we vote for President?||November||
+What is the name of the President of the United States now?||Donald Trump / Trump||
+What is the name of the Vice President of the United States now?||JD Vance / Vance||
+If the President can no longer serve, who becomes President?||the Vice President||
+If both the President and the Vice President can no longer serve, who becomes President?||the Speaker of the House||
+Who is the Commander in Chief of the military?||the President||
+Who signs bills to become laws?||the President||
+Who vetoes bills?||the President||
+What does the President's Cabinet do?||advises the President||
+What are two Cabinet-level positions?||Secretary of Agriculture / Secretary of Commerce / Secretary of Defense / Secretary of Education / Secretary of Energy / Secretary of Health and Human Services / Secretary of Homeland Security / Secretary of Housing and Urban Development / Secretary of the Interior / Secretary of Labor / Secretary of State / Secretary of Transportation / Secretary of the Treasury / Secretary of Veterans Affairs / Attorney General / Vice President||Two easy ones: Secretary of State, Secretary of Defense.
+What does the judicial branch do?||reviews laws / explains laws / resolves disputes (disagreements) / decides if a law goes against the Constitution||
+What is the highest court in the United States?||the Supreme Court||
+How many justices are on the Supreme Court?||nine (9)||
+Who is the Chief Justice of the United States now?||John Roberts (John G. Roberts, Jr.)||
+Under our Constitution, some powers belong to the federal government. What is one power of the federal government?||to print money / to declare war / to create an army / to make treaties||
+Under our Constitution, some powers belong to the states. What is one power of the states?||provide schooling and education / provide protection (police) / provide safety (fire departments) / give a driver's license / approve zoning and land use||
+Who is the Governor of your state now?||Josh Green||Hawaii answer. Re-elected in November 2026, so still governor.
+What is the capital of your state?||Honolulu||Hawaii answer.
+What are the two major political parties in the United States?||Democratic and Republican||
+What is the political party of the President now?||Republican (Party)||
+What is the name of the Speaker of the House of Representatives now?||Mike Johnson||When the new Congress starts on January 3, 2027, this is expected to change to Hakeem Jeffries. If your interview is after that, answer Jeffries.
+There are four amendments to the Constitution about who can vote. Describe one of them.||Citizens eighteen (18) and older (can vote). / You don't have to pay (a poll tax) to vote. / Any citizen can vote. (Women and men can vote.) / A male citizen of any race (can vote).||
+What is one responsibility that is only for United States citizens?||serve on a jury / vote in a federal election||
+Name one right only for United States citizens.||vote in a federal election / run for federal office||
+What are two rights of everyone living in the United States?||freedom of expression / freedom of speech / freedom of assembly / freedom to petition the government / freedom of religion / the right to bear arms||
+What do we show loyalty to when we say the Pledge of Allegiance?||the United States / the flag||
+What is one promise you make when you become a United States citizen?||give up loyalty to other countries / defend the Constitution and laws of the United States / obey the laws of the United States / serve in the U.S. military (if needed) / serve (do important work for) the nation (if needed) / be loyal to the United States||
+How old do citizens have to be to vote for President?||eighteen (18) and older||
+What are two ways that Americans can participate in their democracy?||vote / join a political party / help with a campaign / join a civic group / join a community group / give an elected official your opinion on an issue / call Senators and Representatives / publicly support or oppose an issue or policy / run for office / write to a newspaper||
+When is the last day you can send in federal income tax forms?||April 15||
+When must all men register for the Selective Service?||at age eighteen (18) / between eighteen (18) and twenty-six (26)||
+What is one reason colonists came to America?||freedom / political liberty / religious freedom / economic opportunity / practice their religion / escape persecution||
+Who lived in America before the Europeans arrived?||American Indians / Native Americans||
+What group of people was taken to America and sold as slaves?||Africans / people from Africa||
+Why did the colonists fight the British?||because of high taxes (taxation without representation) / because the British army stayed in their houses (boarding, quartering) / because they didn't have self-government||
+Who wrote the Declaration of Independence?||(Thomas) Jefferson||
+When was the Declaration of Independence adopted?||July 4, 1776||
+There were 13 original states. Name three.||New Hampshire / Massachusetts / Rhode Island / Connecticut / New York / New Jersey / Pennsylvania / Delaware / Maryland / Virginia / North Carolina / South Carolina / Georgia||Three easy ones: New York, New Jersey, Georgia.
+What happened at the Constitutional Convention?||The Constitution was written. / The Founding Fathers wrote the Constitution.||
+When was the Constitution written?||1787||
+The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.||(James) Madison / (Alexander) Hamilton / (John) Jay / Publius||
+What is one thing Benjamin Franklin is famous for?||U.S. diplomat / oldest member of the Constitutional Convention / first Postmaster General of the United States / writer of "Poor Richard's Almanac" / started the first free libraries||
+Who is the "Father of Our Country"?||(George) Washington||
+Who was the first President?||(George) Washington||
+What territory did the United States buy from France in 1803?||the Louisiana Territory / Louisiana||
+Name one war fought by the United States in the 1800s.||War of 1812 / Mexican-American War / Civil War / Spanish-American War||
+Name the U.S. war between the North and the South.||the Civil War / the War between the States||
+Name one problem that led to the Civil War.||slavery / economic reasons / states' rights||
+What was one important thing that Abraham Lincoln did?||freed the slaves (Emancipation Proclamation) / saved (or preserved) the Union / led the United States during the Civil War||
+What did the Emancipation Proclamation do?||freed the slaves / freed slaves in the Confederacy / freed slaves in the Confederate states / freed slaves in most Southern states||
+What did Susan B. Anthony do?||fought for women's rights / fought for civil rights||
+Name one war fought by the United States in the 1900s.||World War I / World War II / Korean War / Vietnam War / (Persian) Gulf War||
+Who was President during World War I?||(Woodrow) Wilson||
+Who was President during the Great Depression and World War II?||(Franklin) Roosevelt||
+Who did the United States fight in World War II?||Japan, Germany, and Italy||
+Before he was President, Eisenhower was a general. What war was he in?||World War II||
+During the Cold War, what was the main concern of the United States?||Communism||
+What movement tried to end racial discrimination?||civil rights (movement)||
+What did Martin Luther King, Jr. do?||fought for civil rights / worked for equality for all Americans||
+What major event happened on September 11, 2001, in the United States?||Terrorists attacked the United States.||
+Name one American Indian tribe in the United States.||Cherokee / Navajo / Sioux / Chippewa / Choctaw / Pueblo / Apache / Iroquois / Creek / Blackfeet / Seminole / Cheyenne / Arawak / Shawnee / Mohegan / Huron / Oneida / Lakota / Crow / Teton / Hopi / Inuit||An easy one: Cherokee or Navajo.
+Name one of the two longest rivers in the United States.||Missouri (River) / Mississippi (River)||
+What ocean is on the West Coast of the United States?||Pacific (Ocean)||
+What ocean is on the East Coast of the United States?||Atlantic (Ocean)||
+Name one U.S. territory.||Puerto Rico / U.S. Virgin Islands / American Samoa / Northern Mariana Islands / Guam||
+Name one state that borders Canada.||Maine / New Hampshire / Vermont / New York / Pennsylvania / Ohio / Michigan / Minnesota / North Dakota / Montana / Idaho / Washington / Alaska||
+Name one state that borders Mexico.||California / Arizona / New Mexico / Texas||
+What is the capital of the United States?||Washington, D.C.||
+Where is the Statue of Liberty?||New York (Harbor) / Liberty Island (also: New Jersey, near New York City, on the Hudson River)||
+Why does the flag have 13 stripes?||because there were 13 original colonies / because the stripes represent the original colonies||
+Why does the flag have 50 stars?||because there is one star for each state / because each star represents a state / because there are 50 states||
+What is the name of the national anthem?||The Star-Spangled Banner||
+When do we celebrate Independence Day?||July 4||
+Name two national U.S. holidays.||New Year's Day / Martin Luther King, Jr. Day / Presidents' Day / Memorial Day / Independence Day / Labor Day / Columbus Day / Veterans Day / Thanksgiving / Christmas||Two easy ones: Thanksgiving, Christmas.`;
+const Q = RAW.split("\n").map((l,i)=>{const p=l.split("|");return {n:i+1,qe:p[0],qk:p[1],ae:p[2],ak:p[3],note:p[4]||""}});
+
+const STAR=new Set([6, 11, 13, 17, 20, 27, 28, 44, 45, 49, 54, 56, 70, 75, 78, 85, 94, 95, 97, 99]);
+const P=()=>S.senior?Q.filter(q=>STAR.has(q.n)):Q;
+const LS="civics100en.v1";
+const STATES=[["AL", "Alabama", "앨라배마", "Montgomery", "Kay Ivey", "Tommy Tuberville", "Tommy Tuberville", "Katie Britt", "Tommy Tuberville", "Barry Moore"], ["AK", "Alaska", "알래스카", "Juneau", "Mike Dunleavy", "Jonathan Kreiss-Tomkins", "Lisa Murkowski", "Dan Sullivan", "Dan Sullivan", "Mary Peltola"], ["AZ", "Arizona", "애리조나", "Phoenix", "Katie Hobbs", "Katie Hobbs", "Mark Kelly", "Ruben Gallego", "", ""], ["AR", "Arkansas", "아칸소", "Little Rock", "Sarah Huckabee Sanders", "Sarah Huckabee Sanders", "John Boozman", "Tom Cotton", "Tom Cotton", "Tom Cotton"], ["CA", "California", "캘리포니아", "Sacramento", "Gavin Newsom", "Xavier Becerra", "Alex Padilla", "Adam Schiff", "", ""], ["CO", "Colorado", "콜로라도", "Denver", "Jared Polis", "Phil Weiser", "Michael Bennet", "John Hickenlooper", "John Hickenlooper", "John Hickenlooper"], ["CT", "Connecticut", "코네티컷", "Hartford", "Ned Lamont", "Ned Lamont", "Richard Blumenthal", "Chris Murphy", "", ""], ["DE", "Delaware", "델라웨어", "Dover", "Matt Meyer", "", "Chris Coons", "Lisa Blunt Rochester", "Chris Coons", "Chris Coons"], ["FL", "Florida", "플로리다", "Tallahassee", "Ron DeSantis", "Byron Donalds", "Rick Scott", "Ashley Moody", "Ashley Moody", "Ashley Moody"], ["GA", "Georgia", "조지아", "Atlanta", "Brian Kemp", "Keisha Lance Bottoms", "Jon Ossoff", "Raphael Warnock", "Jon Ossoff", "Jon Ossoff"], ["HI", "Hawaii", "하와이", "Honolulu", "Josh Green", "Josh Green", "Brian Schatz", "Mazie Hirono", "", ""], ["ID", "Idaho", "아이다호", "Boise", "Brad Little", "Brad Little", "Mike Crapo", "Jim Risch", "Jim Risch", "Jim Risch"], ["IL", "Illinois", "일리노이", "Springfield", "JB Pritzker", "JB Pritzker", "Dick Durbin", "Tammy Duckworth", "Dick Durbin", "Juliana Stratton"], ["IN", "Indiana", "인디애나", "Indianapolis", "Mike Braun", "", "Todd Young", "Jim Banks", "", ""], ["IA", "Iowa", "아이오와", "Des Moines", "Kim Reynolds", "Rob Sand", "Chuck Grassley", "Joni Ernst", "Joni Ernst", "Josh Turek"], ["KS", "Kansas", "캔자스", "Topeka", "Laura Kelly", "Cindy Holscher", "Jerry Moran", "Roger Marshall", "Roger Marshall", "Adam Hamilton"], ["KY", "Kentucky", "켄터키", "Frankfort", "Andy Beshear", "", "Mitch McConnell", "Rand Paul", "Mitch McConnell", "Andy Barr"], ["LA", "Louisiana", "루이지애나", "Baton Rouge", "Jeff Landry", "", "Bill Cassidy", "John Kennedy", "Bill Cassidy", "Julia Letlow"], ["ME", "Maine", "메인", "Augusta", "Janet Mills", "Hannah Pingree", "Susan Collins", "Angus King", "Susan Collins", "Troy Jackson"], ["MD", "Maryland", "메릴랜드", "Annapolis", "Wes Moore", "Wes Moore", "Chris Van Hollen", "Angela Alsobrooks", "", ""], ["MA", "Massachusetts", "매사추세츠", "Boston", "Maura Healey", "Maura Healey", "Elizabeth Warren", "Ed Markey", "Ed Markey", "Ed Markey"], ["MI", "Michigan", "미시간", "Lansing", "Gretchen Whitmer", "Jocelyn Benson", "Gary Peters", "Elissa Slotkin", "Gary Peters", "Abdul El-Sayed"], ["MN", "Minnesota", "미네소타", "Saint Paul", "Tim Walz", "Amy Klobuchar", "Amy Klobuchar", "Tina Smith", "Tina Smith", "Peggy Flanagan"], ["MS", "Mississippi", "미시시피", "Jackson", "Tate Reeves", "", "Roger Wicker", "Cindy Hyde-Smith", "Cindy Hyde-Smith", "Scott Colom"], ["MO", "Missouri", "미주리", "Jefferson City", "Mike Kehoe", "", "Josh Hawley", "Eric Schmitt", "", ""], ["MT", "Montana", "몬태나", "Helena", "Greg Gianforte", "", "Steve Daines", "Tim Sheehy", "Steve Daines", "Kurt Alme"], ["NE", "Nebraska", "네브래스카", "Lincoln", "Jim Pillen", "Jim Pillen", "Deb Fischer", "Pete Ricketts", "Pete Ricketts", "Pete Ricketts"], ["NV", "Nevada", "네바다", "Carson City", "Joe Lombardo", "Aaron Ford", "Catherine Cortez Masto", "Jacky Rosen", "", ""], ["NH", "New Hampshire", "뉴햄프셔", "Concord", "Kelly Ayotte", "Kelly Ayotte", "Jeanne Shaheen", "Maggie Hassan", "Jeanne Shaheen", "Chris Pappas"], ["NJ", "New Jersey", "뉴저지", "Trenton", "Mikie Sherrill", "", "Cory Booker", "Andy Kim", "Cory Booker", "Cory Booker"], ["NM", "New Mexico", "뉴멕시코", "Santa Fe", "Michelle Lujan Grisham", "Deb Haaland", "Martin Heinrich", "Ben Ray Luján", "Ben Ray Luján", "Ben Ray Luján"], ["NY", "New York", "뉴욕", "Albany", "Kathy Hochul", "Kathy Hochul", "Chuck Schumer", "Kirsten Gillibrand", "", ""], ["NC", "North Carolina", "노스캐롤라이나", "Raleigh", "Josh Stein", "", "Thom Tillis", "Ted Budd", "Thom Tillis", "Roy Cooper"], ["ND", "North Dakota", "노스다코타", "Bismarck", "Kelly Armstrong", "", "John Hoeven", "Kevin Cramer", "", ""], ["OH", "Ohio", "오하이오", "Columbus", "Mike DeWine", "Amy Acton", "Bernie Moreno", "Jon Husted", "Jon Husted", "Sherrod Brown"], ["OK", "Oklahoma", "오클라호마", "Oklahoma City", "Kevin Stitt", "Mike Mazzei", "James Lankford", "Alan Armstrong", "Alan Armstrong", "Kevin Hern"], ["OR", "Oregon", "오리건", "Salem", "Tina Kotek", "Tina Kotek", "Ron Wyden", "Jeff Merkley", "Jeff Merkley", "Jeff Merkley"], ["PA", "Pennsylvania", "펜실베이니아", "Harrisburg", "Josh Shapiro", "Josh Shapiro", "John Fetterman", "Dave McCormick", "", ""], ["RI", "Rhode Island", "로드아일랜드", "Providence", "Dan McKee", "Helena Foulkes", "Jack Reed", "Sheldon Whitehouse", "Jack Reed", "Jack Reed"], ["SC", "South Carolina", "사우스캐롤라이나", "Columbia", "Henry McMaster", "Alan Wilson", "Tim Scott", "Darline Graham", "Darline Graham", "Annie Andrews"], ["SD", "South Dakota", "사우스다코타", "Pierre", "Larry Rhoden", "Larry Rhoden", "John Thune", "Mike Rounds", "Mike Rounds", "Mike Rounds"], ["TN", "Tennessee", "테네시", "Nashville", "Bill Lee", "Marsha Blackburn", "Marsha Blackburn", "Bill Hagerty", "Bill Hagerty", "Bill Hagerty"], ["TX", "Texas", "텍사스", "Austin", "Greg Abbott", "Gina Hinojosa", "John Cornyn", "Ted Cruz", "John Cornyn", "James Talarico"], ["UT", "Utah", "유타", "Salt Lake City", "Spencer Cox", "", "Mike Lee", "John Curtis", "", ""], ["VT", "Vermont", "버몬트", "Montpelier", "Phil Scott", "Phil Scott", "Bernie Sanders", "Peter Welch", "", ""], ["VA", "Virginia", "버지니아", "Richmond", "Abigail Spanberger", "", "Mark Warner", "Tim Kaine", "Mark Warner", "Mark Warner"], ["WA", "Washington", "워싱턴주", "Olympia", "Bob Ferguson", "", "Patty Murray", "Maria Cantwell", "", ""], ["WV", "West Virginia", "웨스트버지니아", "Charleston", "Patrick Morrisey", "", "Shelley Moore Capito", "Jim Justice", "Shelley Moore Capito", "Shelley Moore Capito"], ["WI", "Wisconsin", "위스콘신", "Madison", "Tony Evers", "David Crowley", "Ron Johnson", "Tammy Baldwin", "", ""], ["WY", "Wyoming", "와이오밍", "Cheyenne", "Mark Gordon", "Eric Barlow", "John Barrasso", "Cynthia Lummis", "Cynthia Lummis", "Harriet Hageman"], ["DC", "District of Columbia", "워싱턴 D.C.", "-", "-", "", "", "", "", ""], ["PR", "Puerto Rico", "푸에르토리코", "San Juan", "Jenniffer González-Colón", "", "", "", "", ""], ["GU", "Guam", "괌", "Hagåtña", "Lou Leon Guerrero", "?", "", "", "", ""], ["VI", "U.S. Virgin Islands", "미국령 버진아일랜드", "Charlotte Amalie", "Albert Bryan Jr.", "?", "", "", "", ""], ["MP", "Northern Mariana Islands", "북마리아나 제도", "Saipan", "David M. Apatang", "?", "", "", "", ""], ["AS", "American Samoa", "아메리칸사모아", "Pago Pago", "Pula Nikolao Pula", "", "", "", "", ""]].map(r=>({c:r[0],en:r[1],ko:r[2],cap:r[3],gov:r[4],govN:r[5],s1:r[6],s2:r[7],up:r[8],win:r[9]}));
+const TERR=["PR","GU","VI","MP","AS"];
+const SQ={sen:20,rep:23,gov:43,cap:44};
+function adj(q){
+  if(![SQ.sen,SQ.rep,SQ.gov,SQ.cap].includes(q.n))return q;
+  const st=STATES.find(x=>x.c===S.state);
+  if(!st)return Object.assign({},q,{ae:"Choose your state below",ak:"",note:"Choose your state in the settings below to see the answer for your state."});
+  const isDC=st.c==="DC",isT=TERR.includes(st.c),o=Object.assign({},q);
+  if(q.n===SQ.sen){
+    if(isDC||isT){o.ae=(isDC?"D.C.":st.en)+" has no U.S. Senators.";o.ak="";o.note="";return o}
+    o.ae=st.s1+" / "+st.s2;o.ak=st.s1+" / "+st.s2;
+    const safe=st.up===st.s1?st.s2:st.s1;
+    if(st.c==="MN")o.note="Amy Klobuchar leaves the Senate to become governor in January 2027, and Peggy Flanagan, elected in 2026, takes Tina Smith's seat on January 3, 2027. If your interview is after that, answer Peggy Flanagan or check who was appointed to the open seat.";
+    else if(st.c==="TN")o.note="Marsha Blackburn leaves the Senate to become governor in January 2027. Bill Hagerty was re-elected and stays, so Bill Hagerty is the safe answer.";
+    else if(!st.up)o.note="Answer for "+st.en+". You only need to name one.";
+    else if(st.win===st.up)o.note="Answer for "+st.en+". You only need to name one. "+st.up+" was re-elected in November 2026, so both remain senators in 2027.";
+    else o.note="Answer for "+st.en+". You only need to name one. "+st.win+" won "+st.up+"'s seat in November 2026 and takes office on January 3, 2027. To be safe, learn "+safe+".";
+    return o}
+  if(q.n===SQ.rep){
+    if(st.c==="HI")return q;
+    if(isDC||isT){o.ae="Name your Delegate"+(st.c==="PR"?" (Resident Commissioner)":"");o.ak="";}
+    else{o.ae="Answers will vary (your district's Representative)";o.ak="";}
+    o.note=(isDC||isT?"Your Delegate is a non-voting member of the House. ":"")+"Enter your ZIP code on house.gov to find your representative. This may change on January 3, 2027 after the November 2026 election, so check again before your interview.";return o}
+  if(q.n===SQ.gov){
+    if(isDC){o.ae="D.C. does not have a governor.";o.ak="";o.note="";return o}
+    o.ae=st.gov;o.ak=st.gov;
+    o.note=!st.govN?"Answer for "+st.en+".":st.govN===st.gov?"Answer for "+st.en+". Re-elected in November 2026, so still governor.":st.govN==="?"?"Answer for "+st.en+". There was an election in November 2026, so if your interview is after January 2027, check who the new governor is.":"Answer for "+st.en+". "+st.govN+" won in November 2026 and takes office in January 2027. If your interview is after that, answer "+st.govN+".";
+    return o}
+  if(q.n===SQ.cap){
+    if(isDC){o.ae="D.C. is not a state and does not have a capital.";o.ak="";o.note="";return o}
+    o.ae=st.cap;o.ak=st.cap;o.note="Answer for "+st.en+(isT?". For a territory, name its capital.":".");return o}
+  return q;
+}
+
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let S={st:{},days:[],daily:null,n:10,auto:false,hideKo:false};
+try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j)S=Object.assign(S,j)}catch(e){}
+if(/[?&]65(&|=|$)/.test(location.search))S.senior=true;
+let dbDoc=null,saveT=null;
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set({state:JSON.stringify(S),at:Date.now()}).catch(()=>{})},800)}
+
+if(S.state===undefined)S.state=Object.keys(S.st).length?"HI":"";
+S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));
+const $=id=>document.getElementById(id);
+try{localStorage.setItem("civicsEnVer","100")}catch(e){}
+let mode="daily",queue=[],pos=0,revealed=false,sessionTotal=0,testRes={};
+const TBASE=10,TPASS=6;
+function TN(){return S.senior?10:TBASE}
+function TP(){return S.senior?6:TPASS}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeDaily(){
+  const t=today();
+  if(S.daily&&S.daily.date===t&&S.daily.n===S.n&&!!S.daily.sr===!!S.senior)return;
+  const miss=P().filter(q=>S.st[q.n]==="m").map(q=>q.n);
+  const fresh=P().filter(q=>!S.st[q.n]).map(q=>q.n);
+  const known=shuffle(P().filter(q=>S.st[q.n]==="k").map(q=>q.n));
+  let ids=shuffle(miss).slice(0,Math.ceil(S.n/2));
+  ids=ids.concat(fresh.slice(0,S.n-ids.length));
+  ids=ids.concat(shuffle(miss.filter(x=>!ids.includes(x))).slice(0,S.n-ids.length));
+  ids=ids.concat(known.slice(0,S.n-ids.length));
+  S.daily={date:t,n:S.n,sr:!!S.senior,ids,done:[]};save();
+}
+function start(m){
+  mode=m;["daily","miss","all","shuffle","test"].forEach(k=>$("m-"+k).setAttribute("aria-pressed",k===m));
+  if(m==="daily"){makeDaily();queue=S.daily.ids.filter(x=>!S.daily.done.includes(x))}
+  else if(m==="miss")queue=shuffle(P().filter(q=>S.st[q.n]==="m").map(q=>q.n));
+  else if(m==="all"){const last=S.allPos||1;queue=P().map(q=>q.n).filter(n=>n>=last).concat(P().map(q=>q.n).filter(n=>n<last))}
+  else if(m==="test"){queue=shuffle(P().map(q=>q.n)).slice(0,TN());testRes={}}
+  else queue=shuffle(P().map(q=>q.n));
+  sessionTotal=queue.length;pos=0;revealed=false;render();
+  if(m==="test"&&queue.length){const f=queue[0];setTimeout(()=>{if(mode==="test"&&pos===0&&queue[0]===f)say(adj(Q[f-1]).qe)},250)}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+const NUMW={two:2,three:3,four:4,five:5};
+function need(q){
+  const m=q.qe.match(/\b(?:Name|What are|Describe)\s+(two|three|four|five)\b/i);
+  const a=q.ae.split(" / ");
+  if(m){const n=NUMW[m[1].toLowerCase()];return {n,txt:"Name "+n+" of the answers below"}}
+  if(a.length>1)return {n:1,txt:"Name just one of the answers below"};
+  return {n:1,txt:"Say this answer"};
+}
+function ansHTML(q){
+  const a=q.ae.split(" / "),nd=need(q);
+  const badge=`<p class="need${nd.n>1?" many":""}">${nd.txt}</p>`;
+  if(a.length===1)return badge+`<p class="aen">${esc(q.ae)}</p>`;
+  const lis=a.map(x=>`<li><span class="aen">${esc(x)}</span></li>`).join("");
+  return badge+`<ul class="alist">${lis}</ul>`;
+}
+function render(){
+  const c=$("card");
+  if(pos>=queue.length){
+    let title,msg;
+    if(mode==="daily"){title="Done for today!";msg="Nice work. Tomorrow you'll get new questions plus the ones you missed."}
+    else if(mode==="test"){const k=Object.values(testRes).filter(v=>v==="k").length,ok=k>=TP();title=ok?"You passed! 🎉":"Keep practicing";msg=`<span class="score">${k} / ${queue.length}</span><br>You need ${TP()} correct to pass. In the real interview, the test stops as soon as you get ${TP()} right. Questions you missed are in ‘Missed only’.`}
+    else if(mode==="miss"&&sessionTotal===0){title="No missed questions";msg="Try ‘Today's questions’ or ‘All’."}
+    else {title="You finished the round!";msg="Press the button below to go again."}
+    c.innerHTML=`<div class="done"><h2>${title}</h2><p>${msg}</p><button class="btn" id="again">${mode==="daily"?"Keep going (missed only)":mode==="test"?"Start a new test":"Start again"}</button>${queue.length?`<div class="navr" style="justify-content:center"><button id="bPrev">‹ Previous question</button></div>`:""}</div>`;
+    if(queue.length)$("bPrev").onclick=()=>go(-1);
+    $("again").onclick=()=>start(mode==="daily"?"miss":mode);
+    stats();return;
+  }
+  const q=adj(Q[queue[pos]-1]);
+  const label={daily:"Today's questions",miss:"Missed",all:"All in order",shuffle:"All, shuffled",test:"Mock interview"}[mode];
+  c.innerHTML=`<div class="meta"><span><span class="qno">${mode==="test"&&!revealed?"Question":"Q"+q.n+(STAR.has(q.n)?" ★":"")}</span> · ${label}</span><span>${pos+1} / ${queue.length}</span></div>
+  <div class="bar"><i style="width:${(pos/queue.length*100).toFixed(1)}%"></i></div>
+  ${mode==="test"&&!revealed?`<div class="voice"><p>🎧 Just like the interview: listen to the question and answer out loud in English.<br>Then press ‘Show answer’.</p><button class="speak" id="sayQ">${ICON}Hear the question again</button></div>`:`<p class="qen">${esc(q.qe)}</p>
+  
+  <p style="margin:14px 0 0"><button class="speak" id="sayQ">${ICON}Hear question</button></p>`}
+  ${revealed?`<div class="ans"><h3>Answer</h3>${ansHTML(q)}${q.note?`<div class="note">${esc(q.note)}</div>`:""}
+  <p style="margin:12px 0 0"><button class="speak" id="sayA">${ICON}Hear answer</button></p></div>`:""}
+  <div class="acts">${revealed?`<button class="no" id="bNo">Didn't know</button><button class="ok" id="bOk">Knew it</button>`:`<button class="reveal" id="bRev">Show answer</button>`}</div>
+  <div class="navr"><button id="bPrev"${pos===0?" disabled":""}>‹ Previous</button><button id="bNext">Next ›</button></div>`;
+  $("bPrev").onclick=()=>go(-1);$("bNext").onclick=()=>go(1);
+  $("sayQ").onclick=()=>say(q.qe);
+  if(revealed){$("sayA").onclick=()=>say(q.ae.split(" / ").map(a=>a.replace(/[()]/g,"").replace(/\s+/g," ").trim()).join(". "));$("bNo").onclick=()=>mark(q,"m");$("bOk").onclick=()=>mark(q,"k")}
+  else $("bRev").onclick=()=>{revealed=true;render()};
+  stats();
+}
+function go(d){
+  const np=Math.max(0,Math.min(queue.length,pos+d));if(np===pos)return;
+  pos=np;revealed=false;render();
+  if((S.auto||mode==="test")&&pos<queue.length)setTimeout(()=>{if(pos<queue.length)say(adj(Q[queue[pos]-1]).qe)},250);
+}
+document.addEventListener("keydown",e=>{if(e.target.closest("input,select,textarea"))return;if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});
+function mark(q,v){
+  S.st[q.n]=v;const t=today();if(!S.days.includes(t))S.days.push(t);
+  if(mode==="daily"&&!S.daily.done.includes(q.n))S.daily.done.push(q.n);
+  if(mode==="all")S.allPos=q.n%100+1;
+  if(mode==="test")testRes[pos]=v;
+  if(v==="m"&&mode!=="daily"&&mode!=="test"&&queue.length-pos>3)queue.splice(pos+4,0,q.n);
+  save();pos++;revealed=false;render();
+  if((S.auto||mode==="test")&&pos<queue.length)setTimeout(()=>{if(pos<queue.length)say(adj(Q[queue[pos]-1]).qe)},250);
+}
+function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+function stats(){
+  const v=P().map(q=>S.st[q.n]).filter(Boolean);$("sKnown").textContent=v.filter(x=>x==="k").length;$("sMiss").textContent=v.filter(x=>x==="m").length;
+  {const k=streak();$("sStreak").textContent=k+(k===1?" day":" days")}
+  const dd=S.daily&&S.daily.date===today()?S.daily:null;$("sToday").textContent=(dd?dd.done.length:0)+"/"+(dd?dd.ids.length:S.n);
+  const cur=pos<queue.length?queue[pos]:0;
+  $("grid").innerHTML=Q.map(q=>`<i class="${S.st[q.n]||""}${q.n===cur?" t":""}${S.senior&&!STAR.has(q.n)?" off":""}${STAR.has(q.n)?" s":""}" title="Q${q.n}${STAR.has(q.n)?" ★":""}"></i>`).join("");
+}
+
+let tts=null;
+function say(text){
+  if(tts){tts.speak(text,{language:"en",rate:.9}).catch(()=>webSay(text));return}
+  webSay(text);
+}
+function webSay(text){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+["daily","miss","all","shuffle","test"].forEach(k=>$("m-"+k).onclick=()=>start(k));
+$("stateSel").value=S.state||"";$("stateSel").onchange=e=>{S.state=e.target.value;save();render();subT()};
+function subT(){const st=STATES.find(x=>x.c===S.state);$("subT").textContent="A little every day. Questions you miss come back. "+(st?"Answers for "+st.en+".":"Choose your state below to see answers for your state.")}subT();
+$("dailyN").value=String(S.n);$("dailyN").onchange=e=>{S.n=+e.target.value;S.daily=null;save();if(mode==="daily")start("daily")};
+$("autoSpeak").checked=S.auto;$("autoSpeak").onchange=e=>{S.auto=e.target.checked;save()};
+$("senior").checked=!!S.senior;$("senior").onchange=e=>{S.senior=e.target.checked;save();start(mode==="all"?"all":mode)};
+$("hideKo").checked=S.hideKo;$("hideKo").onchange=e=>{S.hideKo=e.target.checked;save();render()};
+start("daily");
+
+(async()=>{
+  try{tts=await window.claude?.use?.("tts")}catch(e){}
+  try{
+    const db=await window.claude?.use?.("db"),user=await window.claude?.use?.("user");
+    const uid=user&&await user.id();
+    if(db&&uid){
+      dbDoc=db.doc("data/users/"+uid+"/progress_en"+(LS.includes("128")?"128":""));
+      const snap=await dbDoc.get();const d=snap.exists!==false&&snap.data&&snap.data();
+      if(d&&d.state){const remote=JSON.parse(d.state);
+        const rc=Object.keys(remote.st||{}).length,lc=Object.keys(S.st).length;
+        if(rc>=lc){S=Object.assign(S,remote);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+          S.n=Math.min(100,Math.max(10,Math.round((+S.n||10)/10)*10));$("stateSel").value=S.state||"";subT();$("dailyN").value=String(S.n);$("autoSpeak").checked=S.auto;$("hideKo").checked=S.hideKo;start(mode)}
+        else save();
+      } else if(Object.keys(S.st).length)save();
+      $("saveNote").textContent="Your progress is saved to your account, so you can continue on your phone or computer.";
+    }
+  }catch(e){}
+})();
+}
+</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("../sw.js").catch(()=>{})});
+  const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW||reloaded)return;reloaded=true;location.reload()});
+}
+</script>
+</body>
+</html>
