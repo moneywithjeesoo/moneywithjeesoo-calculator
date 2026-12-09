@@ -32,7 +32,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-
 .wrap{max-width:1040px;margin:0 auto}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 18px}.small a{color:var(--ok)}.brand img{width:52px;height:52px;flex:none;border-radius:50%;background:#fbf7ee;padding:3px;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.25)}.brand b{display:block;font-family:Lora,Georgia,serif;font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700}.brand a{color:#fff;font-weight:700;font-size:15px;text-decoration:none}.brand a:hover{text-decoration:underline}.brand .lang{margin-left:auto;border:1px solid rgba(205,164,90,.6);border-radius:999px;padding:6px 14px;font-size:14px;color:#f3dfae}.ver a,.stat b{color:#f3dfae}.stat b{font-family:Lora,Georgia,serif}.foot{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px}.foot img{width:44px;height:44px;display:block;margin:0 auto 8px}.foot .slogan{font-family:Lora,Georgia,serif;color:light-dark(#8a6a2c,#d9b872);font-weight:600;font-size:15px;margin:0 0 4px}.foot a{color:var(--ok);font-weight:700}
-.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.ver a{font-weight:700;text-underline-offset:3px}
+.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.sr{margin-top:4px}.ver a{font-weight:700;text-underline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
 .stat span{font-size:13px;opacity:.8}
@@ -85,6 +85,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
     <div>
       <h1>시민권 인터뷰 128문항</h1>
       <p class="sub ver">N-400을 <b>2025년 10월 20일 이후</b>(당일 포함) 신청하신 분의 시험이에요 (20문제 중 12개 맞히면 합격). 인터뷰 날짜가 아니라 신청 날짜 기준이에요. <a id="verLink" href="../#v100">2025년 10월 20일 이전에 신청하셨다면 → 100문항 시험</a></p>
+      <p class="sub ver sr">★ <b>만 65세 이상이신가요?</b> 신청 당시 만 65세 이상이고 영주권 20년 이상이면 별표 20문제만 공부하면 되고 (10문제 중 6개 맞히면 합격), 한국어로 시험을 볼 수도 있어요. <a href="#" id="srLink">65세 이상 모드 켜기</a></p>
       <p class="sub" id="subT">매일 조금씩, 모르는 문제는 다시 나와요.</p>
       <div class="stats">
         <div class="stat"><b id="sKnown">0</b><span>외운 문제</span></div>
@@ -398,7 +399,8 @@ function mark(q,v){
 }
 function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
   for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
-function stats(){
+function srT(){const a=$("srLink");if(a)a.textContent=S.senior?"65세 이상 모드 켜짐 (★ 20문제만) · 끄기":"65세 이상 모드 켜기"}
+function stats(){srT();
   const v=P().map(q=>S.st[q.n]).filter(Boolean);$("sKnown").textContent=v.filter(x=>x==="k").length;$("sMiss").textContent=v.filter(x=>x==="m").length;
   $("sStreak").textContent=streak()+"일";
   const dd=S.daily&&S.daily.date===today()?S.daily:null;$("sToday").textContent=(dd?dd.done.length:0)+"/"+(dd?dd.ids.length:S.n);
@@ -418,6 +420,7 @@ $("stateSel").value=S.state||"";$("stateSel").onchange=e=>{S.state=e.target.valu
 function subT(){const st=STATES.find(x=>x.c===S.state);$("subT").textContent="매일 조금씩, 모르는 문제는 다시 나와요. "+(st?st.ko+" 기준 답 반영.":"아래에서 사는 주를 고르면 내 주 기준 답이 나와요.")}subT();
 $("dailyN").value=String(S.n);$("dailyN").onchange=e=>{S.n=+e.target.value;S.daily=null;save();if(mode==="daily")start("daily")};
 $("autoSpeak").checked=S.auto;$("autoSpeak").onchange=e=>{S.auto=e.target.checked;save()};
+$("srLink").onclick=e=>{e.preventDefault();const c=$("senior");c.checked=!c.checked;c.onchange({target:c})};
 $("senior").checked=!!S.senior;$("senior").onchange=e=>{S.senior=e.target.checked;save();start(mode==="all"?"all":mode)};
 $("hideKo").checked=S.hideKo;$("hideKo").onchange=e=>{S.hideKo=e.target.checked;save();render()};
 start("daily");
