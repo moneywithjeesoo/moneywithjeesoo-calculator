@@ -33,7 +33,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-
 .wrap{max-width:1040px;margin:0 auto}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 18px}.small a{color:var(--ok)}.brand img{width:52px;height:52px;flex:none;border-radius:50%;background:#fbf7ee;padding:3px;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.25)}.brand b{display:block;font-family:Lora,Georgia,serif;font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700}.brand a{color:#fff;font-weight:700;font-size:15px;text-decoration:none}.brand a:hover{text-decoration:underline}.brand .lang{margin-left:auto;border:1px solid rgba(205,164,90,.6);border-radius:999px;padding:6px 14px;font-size:14px;color:#f3dfae}.ver a,.stat b{color:#f3dfae}.stat b{font-family:Lora,Georgia,serif}.foot{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px}.foot img{width:44px;height:44px;display:block;margin:0 auto 8px}.foot .slogan{font-family:Lora,Georgia,serif;color:light-dark(#8a6a2c,#d9b872);font-weight:600;font-size:15px;margin:0 0 4px}.foot a{color:var(--ok);font-weight:700}
-.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.ver a{font-weight:700;text-underline-offset:3px}
+.sub{margin:0;opacity:.85;font-size:15px}.ver{margin:0 0 8px;opacity:1;font-size:14px;line-height:1.5}.sr{margin-top:4px}.ver a{font-weight:700;text-underline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
 .stat span{font-size:13px;opacity:.8}
@@ -86,6 +86,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
     <div>
       <h1>U.S. Citizenship Interview · 100 Questions</h1>
       <p class="sub ver">This is the test for people who filed Form N-400 <b>before October 20, 2025</b> (answer 6 of 10 correctly to pass). It depends on your filing date, not your interview date. <a id="verLink" href="128/">Filed on or after October 20, 2025? → New 128-question test</a></p>
+      <p class="sub ver sr">★ <b>65 or older?</b> If you were 65+ when you filed and have been a permanent resident for 20+ years, you only need to study 20 starred questions (6 of 10 correct to pass), and you can take the test in your own language. <a href="#" id="srLink">Turn on 65+ mode</a></p>
       <p class="sub" id="subT">A little every day. Questions you miss come back.</p>
       <div class="stats">
         <div class="stat"><b id="sKnown">0</b><span>Learned</span></div>
@@ -371,7 +372,8 @@ function mark(q,v){
 }
 function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
   for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
-function stats(){
+function srT(){const a=$("srLink");if(a)a.textContent=S.senior?"65+ mode is on (★ 20 questions only) · Turn off":"Turn on 65+ mode"}
+function stats(){srT();
   const v=P().map(q=>S.st[q.n]).filter(Boolean);$("sKnown").textContent=v.filter(x=>x==="k").length;$("sMiss").textContent=v.filter(x=>x==="m").length;
   {const k=streak();$("sStreak").textContent=k+(k===1?" day":" days")}
   const dd=S.daily&&S.daily.date===today()?S.daily:null;$("sToday").textContent=(dd?dd.done.length:0)+"/"+(dd?dd.ids.length:S.n);
@@ -391,6 +393,7 @@ $("stateSel").value=S.state||"";$("stateSel").onchange=e=>{S.state=e.target.valu
 function subT(){const st=STATES.find(x=>x.c===S.state);$("subT").textContent="A little every day. Questions you miss come back. "+(st?"Answers for "+st.en+".":"Choose your state below to see answers for your state.")}subT();
 $("dailyN").value=String(S.n);$("dailyN").onchange=e=>{S.n=+e.target.value;S.daily=null;save();if(mode==="daily")start("daily")};
 $("autoSpeak").checked=S.auto;$("autoSpeak").onchange=e=>{S.auto=e.target.checked;save()};
+$("srLink").onclick=e=>{e.preventDefault();const c=$("senior");c.checked=!c.checked;c.onchange({target:c})};
 $("senior").checked=!!S.senior;$("senior").onchange=e=>{S.senior=e.target.checked;save();start(mode==="all"?"all":mode)};
 $("hideKo").checked=S.hideKo;$("hideKo").onchange=e=>{S.hideKo=e.target.checked;save();render()};
 start("daily");
