@@ -77,6 +77,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0
 button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:640px){.top{padding-bottom:20px}.head{grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.head>div:first-child{grid-column:1/-1}.stats{margin-top:12px}.grid100{width:min(200px,52vw);gap:2px}.legend{font-size:12px;gap:8px}.modes{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.follow{margin-top:26px;background:var(--band);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:20px 18px;text-align:center}.follow p{margin:0 0 4px;font-size:16px;font-weight:700}.follow span{display:block;font-size:14px;opacity:.85;margin-bottom:14px}.igbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 20px;border-radius:999px;background:linear-gradient(45deg,#f9a03f,#e1306c 45%,#833ab4);color:#fff!important;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 4px 14px rgba(225,48,108,.35)}.done .igbtn{margin-top:14px;font-size:15px;min-height:46px}.done .fl{margin:22px 0 0;font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -121,6 +122,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-
     </div>
     <p class="small" id="saveNote">진도는 자동 저장돼요.</p>
     <p class="small">개인이 만든 비공식 공부용 앱이에요. USCIS(미국 이민국)와는 관계가 없어요. 상원의원·하원의원·주지사·주도처럼 사는 주와 시기에 따라 바뀌는 답은 2026년 12월 기준이니, 인터뷰 전에 <a href="https://www.uscis.gov/citizenship/testupdates">uscis.gov/citizenship/testupdates</a>에서 본인 주 기준으로 꼭 확인하세요.</p>
+    <aside class="follow"><p>매주 시민권 인터뷰 팁을 올려요</p><span>틀리기 쉬운 문제, 바뀌는 답, 65세 이상 정보를 인스타에서 알려드려요.</span><a class="igbtn" href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@moneywithjeesoo 팔로우하기</a></aside>
     <footer class="foot"><img src="logo-seal.png" alt="" width="44" height="44"><p class="slogan">Understand first. Decide second.</p><p>Made by <a href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener">@moneywithjeesoo</a> · © Money With JeeSoo</p></footer>
   </div>
 </main>
@@ -333,7 +335,7 @@ function render(){
     else if(mode==="test"){const k=Object.values(testRes).filter(v=>v==="k").length,ok=k>=TP();title=ok?"합격이에요! 🎉":"조금만 더 연습해요";msg=`<span class="score">${k} / ${queue.length}</span><br>${TP()}개 이상 맞히면 합격이에요. 실제 인터뷰에서는 ${TP()}개를 맞히는 순간 시험이 끝나요. 틀린 문제는 ‘틀린 문제만’에서 다시 볼 수 있어요.`}
     else if(mode==="miss"&&sessionTotal===0){title="틀린 문제가 없어요";msg="‘오늘의 문제’나 ‘전체’로 공부해 보세요."}
     else {title="한 바퀴 끝!";msg="다시 하려면 아래 버튼을 누르세요."}
-    c.innerHTML=`<div class="done"><h2>${title}</h2><p>${msg}</p><button class="btn" id="again">${mode==="daily"?"더 공부하기 (틀린 문제만)":mode==="test"?"새 테스트 시작":"다시 시작"}</button>${queue.length?`<div class="navr" style="justify-content:center"><button id="bPrev">‹ 이전 문제</button></div>`:""}</div>`;
+    c.innerHTML=`<div class="done"><h2>${title}</h2><p>${msg}</p><button class="btn" id="again">${mode==="daily"?"더 공부하기 (틀린 문제만)":mode==="test"?"새 테스트 시작":"다시 시작"}</button>${mode==="daily"?`<p class="fl">내일도 같이 공부해요 💚 시민권 팁은 인스타에서!</p><a class="igbtn" href="https://www.instagram.com/moneywithjeesoo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@moneywithjeesoo 팔로우하기</a>`:""}${queue.length?`<div class="navr" style="justify-content:center"><button id="bPrev">‹ 이전 문제</button></div>`:""}</div>`;
     if(queue.length)$("bPrev").onclick=()=>go(-1);
     $("again").onclick=()=>start(mode==="daily"?"miss":mode);
     stats();return;
